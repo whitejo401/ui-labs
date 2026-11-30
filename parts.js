@@ -2549,8 +2549,8 @@
     function chip(text, o) {
       o = o || {};
       var av = lead === '아바타' ? '<i style="width:' + (h - 10) + 'px;height:' + (h - 10) + 'px;border-radius:50%;background:' + ph(text.charCodeAt(0)) + ';display:grid;place-items:center;font-style:normal;font-size:' + (fs - 2) + 'px;font-weight:700;flex:none">' + text[0] + '</i>' : lead === '아이콘' ? chipIcon(o.icon || 'spark') : '';
-      return '<span class="' + (o.cls || 'cp') + '" style="display:inline-flex;align-items:center;gap:5px;flex:none;height:' + h + 'px;padding:0 ' + Math.round(h / 3) + 'px 0 ' + (lead === '아바타' ? 4 : Math.round(h / 3)) + 'px;border-radius:999px;font-size:' + fs + 'px;white-space:nowrap;box-sizing:border-box;border:1px solid var(--u-line);background:var(--u-panel);color:var(--u-ink)">' +
-        '<b class="ck" style="display:none;color:var(--u-accent)">✓</b>' + av + '<span>' + text + '</span>' + (o.x ? '<b class="x" style="margin-left:2px;width:' + (h - 12) + 'px;height:' + (h - 12) + 'px;border-radius:50%;display:grid;place-items:center;font-size:' + fs + 'px;color:var(--u-muted)">×</b>' : '') + '</span>';
+      return '<span class="' + (o.cls || 'cp') + '" style="display:inline-flex;align-items:center;gap:5px;flex:none;height:' + h + 'px;padding:0 ' + Math.round(h / 3) + 'px 0 ' + (lead === '아바타' ? 4 : Math.round(h / 3)) + 'px;border-radius:999px;font-size:' + fs + 'px;white-space:nowrap;box-sizing:border-box;border:1px solid var(--u-chip-bd);background:var(--u-chip-bg);color:var(--u-ink)">' +
+        '<b class="ck" style="display:none;color:inherit">✓</b>' + av + '<span>' + text + '</span>' + (o.x ? '<b class="x" style="margin-left:2px;width:' + (h - 12) + 'px;height:' + (h - 12) + 'px;border-radius:50%;display:grid;place-items:center;font-size:' + fs + 'px;color:var(--u-muted)">×</b>' : '') + '</span>';
     }
     var body;
     if (kind === '선택') body = '<b style="font-size:12.5px">검색 결과 거르기</b><div class="row" style="display:flex;flex-wrap:wrap;gap:6px">' + FILTERS.slice(0, 4).map(function (f) { return chip(f[2], { icon: f[1] }); }).join('') + '</div>' + fakes(4);
@@ -2560,7 +2560,7 @@
       '<div class="ts" style="position:absolute;left:50%;bottom:12px;transform:translateX(-50%);padding:6px 12px;border-radius:8px;background:var(--u-toast-bg);color:var(--u-toast-fg);font-size:12px;white-space:nowrap;opacity:0">가격이 내리면 알려 드릴게요</div>';
     st.innerHTML = '<div class="u-pad" style="gap:10px">' + body + '</div>';
     var cps = st.querySelectorAll('.cp'), cur = cursor(st), W = st.clientWidth;
-    function on(el, v) { el.style.background = v ? 'var(--u-accent-soft)' : 'var(--u-panel)'; el.style.borderColor = v ? 'var(--u-accent)' : 'var(--u-line)'; el.style.color = v ? 'var(--u-accent)' : 'var(--u-ink)'; el.style.fontWeight = v ? 700 : 400; el.querySelector('.ck').style.display = v && kind === '선택' ? '' : 'none'; }
+    function on(el, v) { el.style.background = v ? 'var(--u-accent)' : 'var(--u-chip-bg)'; el.style.borderColor = v ? 'var(--u-accent)' : 'var(--u-chip-bd)'; el.style.color = v ? 'var(--u-accent-ink)' : 'var(--u-ink)'; el.style.fontWeight = v ? 700 : 400; el.querySelector('.ck').style.display = v && kind === '선택' ? '' : 'none'; }
     return { ms: MS, rest: 0.9, at: function (t) {
       var ms = t * MS, msg;
       if (kind === '선택') {
