@@ -53,7 +53,7 @@
     /* ── 왼쪽 목록 ── */
     function renderList(flashN) {
       var rows = issues.filter(function (it) { return !st.who || it.people.indexOf(st.who) >= 0; });
-      $('sd-list').innerHTML = '<div class="lh">이슈 <span style="color:var(--u-muted);font-weight:400;font-size:13px">' + rows.length + '</span>' +
+      $('sd-list').innerHTML = '<div class="lh">이슈 <span style="color:var(--u-muted);font-weight:400;font-size:14px">' + rows.length + '</span>' +
         (st.who ? '<button class="u-btn flt" type="button" data-act="unwho">담당: ' + esc(st.who) + ' ✕</button>' : '') + '</div>' +
         rows.map(function (it) {
           return '<button type="button" class="md-row' + (it.n === flashN ? ' flash' : '') + '" data-n="' + it.n + '" aria-current="' + (it.n === st.cur) + '"><span class="num">#' + it.n + '</span><span class="ttl">' + esc(it.t) + '</span>' +
@@ -80,7 +80,7 @@
       if (st.tab === 'comments') return it.comments.map(function (c, i) {
         var nw = st.fresh === 'comment' && i === it.comments.length - 1;
         return '<div class="cm' + (nw ? ' u-slidein' : '') + '"' + (nw ? ' data-term="slide"' : '') + '><div class="h">' + UI.whoHTML(c.who).replace('class="u-who"', 'class="u-who" style="color:var(--u-ink)"') + '<span>' + UI.ago((Date.now() - c.at) / MIN, true) + '</span></div><div>' + esc(c.text) + '</div></div>';
-      }).join('') + (it.comments.length ? '' : '<div style="color:var(--u-muted);font-size:13px">아직 댓글이 없습니다.</div>') +
+      }).join('') + (it.comments.length ? '' : '<div style="color:var(--u-muted);font-size:14px">아직 댓글이 없습니다.</div>') +
         '<form class="cm-form" id="sd-cform"><textarea id="sd-ctext" placeholder="댓글 남기기" aria-label="댓글"></textarea><button class="u-btn primary" type="submit" style="justify-self:end">댓글 남기기</button></form>';
       var g = '', list = it.log.slice().sort(function (a, b) { return b.at - a.at; });
       return '<div class="tl" data-term="activity-timeline">' + list.map(function (e, i) {
@@ -153,7 +153,7 @@
       if (!open) { box.classList.add('off'); inp.setAttribute('aria-expanded', 'false'); return; }
       if (hl >= h.length) hl = 0;
       box.innerHTML = h.length ? h.map(function (p, i) { return '<button type="button" role="option" aria-selected="' + (i === hl) + '" class="' + (i === hl ? 'on' : '') + '" data-add="' + p + '"><span class="u-who"><span class="u-av" style="background:' + UI.AV[p] + '">' + p[0] + '</span>' + p + '</span></button>'; }).join('')
-        : '<div style="padding:8px 10px;color:var(--u-muted);font-size:13px">맞는 사람이 없습니다</div>';
+        : '<div style="padding:8px 10px;color:var(--u-muted);font-size:14px">맞는 사람이 없습니다</div>';
       box.classList.remove('off'); inp.setAttribute('aria-expanded', 'true');
       later(drawLabels, 30);
     }
@@ -226,8 +226,8 @@
     function openDrawer(n, from) {
       var x = byN(n); if (!x) return;
       drawerBack = from;
-      $('sd-dbody').innerHTML = '<div style="display:flex;align-items:center;gap:8px"><span style="font-family:var(--u-mono);font-size:12.5px;color:var(--u-muted)">#' + x.n + ' 미리 보기</span><button class="u-btn" type="button" data-act="dclose" style="margin-left:auto" aria-label="닫기">✕</button></div>' +
-        '<b style="font-size:16px;line-height:1.4">' + esc(x.t) + '</b><div style="display:flex;gap:8px;align-items:center">' + UI.pillHTML(x.s) + '<span style="font-size:12.5px;color:var(--u-muted)">' + esc(x.people.join(', ')) + ' · 마감 ' + dayLabel(x.due) + '</span></div>' +
+      $('sd-dbody').innerHTML = '<div style="display:flex;align-items:center;gap:8px"><span style="font-family:var(--u-mono);font-size:12px;color:var(--u-muted)">#' + x.n + ' 미리 보기</span><button class="u-btn" type="button" data-act="dclose" style="margin-left:auto" aria-label="닫기">✕</button></div>' +
+        '<b style="font-size:16px;line-height:1.4">' + esc(x.t) + '</b><div style="display:flex;gap:8px;align-items:center">' + UI.pillHTML(x.s) + '<span style="font-size:12px;color:var(--u-muted)">' + esc(x.people.join(', ')) + ' · 마감 ' + dayLabel(x.due) + '</span></div>' +
         '<p style="margin:0;line-height:1.7;color:var(--u-muted)">' + esc(x.desc) + '</p><button class="u-btn primary" type="button" data-go="' + x.n + '" style="justify-self:start">이 이슈로 가기</button>';
       $('sd-drawer').classList.remove('off');
       $('sd-dbody').querySelector('[data-act="dclose"]').focus();

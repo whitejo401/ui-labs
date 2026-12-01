@@ -26,14 +26,14 @@
   var PILL = { todo: '할 일', prog: '진행 중', rev: '검토', done: '완료', hold: '보류' };
   var ISSUES = [
     { n: 31, t: '환불 요청 화면에서 부분 환불 금액이 합계와 다르게 보임', s: 'prog', w: '민지', ago: 0 },
-    { n: 28, t: '환불 사유 선택지에 "기타" 직접 입력 추가', s: 'rev', w: '준호', ago: 1 },
+    { n: 28, t: '환불 사유에 "기타" 직접 입력 추가', s: 'rev', w: '준호', ago: 1 },
     { n: 27, t: '카드 취소 뒤 환불 알림 메일이 두 번 발송되는 문제와 재발 방지 로그 추가', s: 'todo', w: '서연', ago: 12 },
-    { n: 25, t: '환불 내역 표에 결제 수단 열 넣기', s: 'prog', w: '도윤', ago: 64 },
+    { n: 25, t: '환불 내역에 결제 수단 열 넣기', s: 'prog', w: '도윤', ago: 64 },
     { n: 22, t: '정산 대기 환불 건 자동 재시도', s: 'hold', w: '민지', ago: 1500 },
     { n: 19, t: '환불 금액 입력 칸 천 단위 쉼표', s: 'done', w: '준호', ago: 4320 },
     { n: 17, t: '환불 정책 안내 문구 검토', s: 'rev', w: '서연', ago: 10080 },
     { n: 15, t: '결제 실패 화면 다시 시도 단추 위치 조정', s: 'done', w: '도윤', ago: 12000 },
-    { n: 12, t: '결제 수단 저장 동의 문구 바꾸기', s: 'todo', w: '준호', ago: 15000 },
+    { n: 12, t: '결제 수단 동의 문구 바꾸기', s: 'todo', w: '준호', ago: 15000 },
     { n: 9, t: '영수증 메일 제목에 주문 번호 넣기', s: 'done', w: '서연', ago: 20000 },
     { n: 6, t: '간편결제 버튼 순서 정하기', s: 'hold', w: '민지', ago: 26000 },
     { n: 3, t: '결제 개편 범위 정리', s: 'done', w: '도윤', ago: 40000 }
@@ -106,7 +106,7 @@
   S['app-shell'] = function (st, c) {
     var wide = c.sidebar === '펼침' ? 150 : 46, hasHead = c.header === '있음';
     st.innerHTML = '<div class="frame" style="position:absolute;top:12px;bottom:12px;left:12px;border:1px solid var(--u-line);border-radius:10px;overflow:hidden;background:var(--u-panel);display:grid;grid-template-rows:' + (hasHead ? '34px ' : '') + '1fr">' +
-      (hasHead ? '<div class="hd" style="display:flex;align-items:center;gap:8px;padding:0 10px;border-bottom:1px solid var(--u-line);font-weight:700;font-size:12.5px;white-space:nowrap"><span class="burger" style="font-size:15px">☰</span><span>결제 개편</span><span style="margin-left:auto" class="u-kbd">머리줄</span></div>' : '') +
+      (hasHead ? '<div class="hd" style="display:flex;align-items:center;gap:8px;padding:0 10px;border-bottom:1px solid var(--u-line);font-weight:700;font-size:12px;white-space:nowrap"><span class="burger" style="font-size:16px">☰</span><span>결제 개편</span><span style="margin-left:auto" class="u-kbd">머리줄</span></div>' : '') +
       '<div class="bd" style="position:relative;display:grid;grid-template-columns:' + wide + 'px 1fr;min-height:0">' +
         '<div class="u-side sd" style="padding:8px 6px;gap:4px">' + NAV.map(function (n, i) { return '<div class="u-nav"><a' + (i ? '' : ' aria-current="page"') + '>' + navIcon(i) + (wide > 60 ? '<span>' + n + '</span>' : '') + '</a></div>'; }).join('') + '</div>' +
         '<div style="position:relative;overflow:hidden"><div class="ct" style="padding:10px;display:grid;gap:8px">' + fakes(14) + '</div></div>' +
@@ -210,7 +210,7 @@
       ent.style.opacity = c.mode === 'Enter로 찾기' && ms > enterAt - 150 && ms < enterAt + 350 ? 1 : 0;
       rows.forEach(function (r, i) {
         var v = lerp(vis(prev, items[i]), vis(q, items[i]), p);
-        r.style.opacity = v; r.style.height = (40 * v) + 'px'; r.style.borderBottomWidth = v > 0.05 ? '1px' : '0';
+        r.style.opacity = v; r.style.height = (44 * v) + 'px'; r.style.borderBottomWidth = v > 0.05 ? '1px' : '0';
       });
       var waiting = c.mode === '적는 대로 거르기' && typed && typed !== q;
       return waiting ? '기다리는 중' : q ? '"' + q + '" 거름 · ' + items.filter(function (it) { return vis(q, it); }).length + '건' : '전체';
@@ -290,10 +290,10 @@
     var shadow = c.shadow === '붙으면 그림자';
     st.innerHTML = '<div class="u-pad"><div class="u-tbl" style="--cols:46px minmax(0,1fr) 80px;position:relative;height:210px">' +
       '<div class="u-tr head hd" style="position:absolute;left:0;right:0;top:0"><span>번호</span><span>제목</span><span>상태</span></div>' +
-      '<div class="bd" style="position:absolute;left:0;right:0;top:34px">' + ISSUES.slice(0, 10).map(function (it) { return rowHTML(it); }).join('') + '</div></div></div>';
+      '<div class="bd" style="position:absolute;left:0;right:0;top:40px">' + ISSUES.slice(0, 10).map(function (it) { return rowHTML(it); }).join('') + '</div></div></div>';
     var hd = st.querySelector('.hd'), bd = st.querySelector('.bd');
     return { ms: 3400, rest: 0.45, at: function (t) {
-      var ms = t * 3400, max = Math.max(0, bd.scrollHeight - 176);
+      var ms = t * 3400, max = Math.max(0, bd.scrollHeight - 170);
       var y = max * (ease.inOut(seg(ms, 400, 1700)) - ease.inOut(seg(ms, 2300, 3200)));
       bd.style.transform = 'translateY(' + (-y) + 'px)';
       var stuck = clamp(y / 14);
@@ -617,7 +617,7 @@
     var dr = st.querySelector('.dr'), ts = st.querySelector('.ts'), bar = st.querySelector('.bar'), ub = st.querySelector('.ub');
     return { ms: total, rest: (tin + W * 0.25) / total, at: function (t) {
       var ms = t * total, gone = ease.inOut(seg(ms, del, del + 250)) * (1 - ease.inOut(seg(ms, undoAt + 60, undoAt + 360)));
-      dr.style.height = (40 * (1 - gone)) + 'px'; dr.style.opacity = 1 - gone; dr.style.borderBottomWidth = gone > 0.95 ? '0' : '1px';
+      dr.style.height = (44 * (1 - gone)) + 'px'; dr.style.opacity = 1 - gone; dr.style.borderBottomWidth = gone > 0.95 ? '0' : '1px';
       var fa = ms < undoAt + 360 ? 0 : 1 - ease.out(seg(ms, undoAt + 360, undoAt + 1260));
       dr.style.background = mixBg('var(--u-flash)', 100 * fa);
       var p = ease.out(seg(ms, tin, tin + 200)) * (1 - seg(ms, undoAt, undoAt + 160));
@@ -637,7 +637,7 @@
   };
   UI.ICON = ICON;
   function iconBtn(k, cls) { return '<button type="button" class="u-btn ' + (cls || '') + '" style="padding:6px 8px">' + ICON[k] + '</button>'; }
-  function keycap(txt) { return '<span class="u-kbd kc" style="position:absolute;right:12px;bottom:12px;font-size:13px;padding:2px 10px;opacity:0">' + esc(txt) + '</span>'; }
+  function keycap(txt) { return '<span class="u-kbd kc" style="position:absolute;right:12px;bottom:12px;font-size:14px;padding:2px 10px;opacity:0">' + esc(txt) + '</span>'; }
   function tipAt(stage, tip, el, place, gap) {
     var r = rel(stage, el), w = tip.offsetWidth, h = tip.offsetHeight; gap = gap || 8;
     if (place === '아래') { tip.style.left = (r.x + r.w / 2 - w / 2) + 'px'; tip.style.top = (r.y + r.h + gap) + 'px'; }
@@ -684,7 +684,7 @@
       '<div class="dw" style="position:absolute;z-index:3;background:var(--u-panel);box-shadow:var(--u-shadow);padding:14px;display:grid;gap:8px;align-content:start;' +
         (bottom ? 'left:0;right:0;bottom:0;height:64%;border-radius:14px 14px 0 0' : (right ? 'right:0;' : 'left:0;') + 'top:0;bottom:0') + '">' +
         (bottom ? '<span style="justify-self:center;width:36px;height:4px;border-radius:2px;background:var(--u-line)"></span>' : '') +
-        '<div style="display:flex;justify-content:space-between;align-items:center"><b>#28</b><span class="u-kbd">Esc</span></div><b style="font-size:13.5px;line-height:1.35">' + esc(ISSUES[1].t) + '</b><div>' + pillHTML(ISSUES[1].s) + '</div>' +
+        '<div style="display:flex;justify-content:space-between;align-items:center"><b>#28</b><span class="u-kbd">Esc</span></div><b style="font-size:14px;line-height:1.35">' + esc(ISSUES[1].t) + '</b><div>' + pillHTML(ISSUES[1].s) + '</div>' +
         '<span style="font-family:var(--u-mono);font-size:11px;color:var(--u-muted)">' + (bottom ? 'Bottom Sheet' : '폭 ' + c.width_px + 'px') + '</span>' + fakes(4) + '</div>';
     var dw = st.querySelector('.dw'), sh = st.querySelector('.sh'), pk = st.querySelector('.pk');
     return { ms: 2500, rest: 0.4, at: function (t) {
@@ -701,7 +701,7 @@
 
   S['tabs'] = function (st, c) {
     var names = ['내용', '댓글 3', '기록', '첨부 2', '연결 이슈'], more = c.overflow === '더보기 메뉴', slideInd = c.indicator === '밑줄이 미끄러짐', shown = more ? 3 : 5;
-    var tb = 'border:0;background:none;padding:8px 12px;font-size:13px;color:var(--u-muted);cursor:pointer;flex:none';
+    var tb = 'border:0;background:none;padding:8px 12px;font-size:14px;color:var(--u-muted);cursor:pointer;flex:none';
     st.innerHTML = '<div class="u-pad"><div class="bar" style="position:relative;width:min(100%,280px);border-bottom:1px solid var(--u-line);overflow:hidden"><div class="strip" style="display:flex;gap:2px;position:relative;white-space:nowrap">' +
       names.slice(0, shown).map(function (n) { return '<button type="button" class="tb" style="' + tb + '">' + n + '</button>'; }).join('') +
       (more ? '<button type="button" class="tb mo" style="' + tb + '">더보기 ▾</button>' : '') +
@@ -776,7 +776,7 @@
       var g = '', html = '<span style="position:absolute;left:6px;top:8px;bottom:8px;width:2px;background:var(--u-line)"></span>';
       list.forEach(function (e) {
         var day = e[2] < 600 ? '오늘' : '어제';
-        if (grp && day !== g) { g = day; html += '<div style="padding:2px 0 4px 22px;font-size:11.5px;color:var(--u-muted);font-weight:600">' + day + '</div>'; }
+        if (grp && day !== g) { g = day; html += '<div style="padding:2px 0 4px 22px;font-size:12px;color:var(--u-muted);font-weight:600">' + day + '</div>'; }
         html += '<div class="ev' + (e === fresh ? ' fr' : '') + '" style="position:relative;padding:4px 6px 8px 22px;border-radius:6px"><span style="position:absolute;left:2px;top:9px;width:10px;height:10px;border-radius:50%;background:var(--u-panel);border:2px solid ' + (e === fresh ? 'var(--u-accent)' : 'var(--u-muted)') + '"></span>' +
           '<b>' + e[0] + '</b> ' + e[1] + ' <span style="color:var(--u-muted);font-size:12px">· ' + ago(e[2]) + '</span></div>';
       });
@@ -793,7 +793,7 @@
 
   S['select'] = function (st, c) {
     var native = c.look === '브라우저 기본', opts = ['긴급', '높음', '보통', '낮음'];
-    var sys = native ? ';font-family:system-ui,-apple-system,sans-serif;font-size:13px' : '';
+    var sys = native ? ';font-family:system-ui,-apple-system,sans-serif;font-size:14px' : '';
     st.innerHTML = '<div class="u-pad" style="gap:6px"><span style="font-size:12px;color:var(--u-muted)">우선순위</span>' +
       '<div style="position:relative;width:200px"><button type="button" class="sb" style="width:100%;display:flex;justify-content:space-between;align-items:center;padding:6px 10px;border:1px solid var(--u-line);border-radius:' + (native ? '4px' : 'var(--u-r)') + ';background:var(--u-panel);cursor:pointer' + sys + '"><span class="v"></span><span>▾</span></button>' +
       '<div class="ls' + (native ? '' : ' u-menu') + '" style="position:absolute;left:0;right:0;top:100%;z-index:3;' + (native ? 'background:var(--u-panel);border:1px solid var(--u-muted);box-shadow:0 2px 6px rgb(0 0 0 / 25%)' + sys : 'margin-top:4px') + '">' +
@@ -823,7 +823,7 @@
       '<div class="u-menu ls" style="position:absolute;left:0;right:0;top:100%;margin-top:4px;z-index:3"></div></div>' + fakes(4) + '</div>' + keycap('Enter');
     var fld = st.querySelector('.fld'), ls = st.querySelector('.ls'), kc = st.querySelector('.kc'), last = '';
     var typed = [[0, ''], [300, '민'], [1100, ''], [1400, '서'], [1800, ''], [2200, '하늘']], hl = [[0, 0], [700, 1], [1100, 0]];
-    function chip(n) { return '<span style="display:inline-flex;gap:5px;align-items:center;background:var(--u-hover);border-radius:999px;padding:1px 8px 1px 2px;font-size:12.5px"><span class="u-av" style="width:18px;height:18px;font-size:10px;background:' + AV[n] + '">' + n[0] + '</span>' + n + ' <span style="color:var(--u-muted)">×</span></span>'; }
+    function chip(n) { return '<span style="display:inline-flex;gap:5px;align-items:center;background:var(--u-hover);border-radius:999px;padding:1px 8px 1px 2px;font-size:12px"><span class="u-av" style="width:18px;height:18px;font-size:10px;background:' + AV[n] + '">' + n[0] + '</span>' + n + ' <span style="color:var(--u-muted)">×</span></span>'; }
     return { ms: 3000, rest: 0.3, at: function (t) {
       var ms = t * 3000, q = stepAt(typed, ms), h = stepAt(hl, ms), picked = [];
       if (ms >= 1100) picked.push('민호');
@@ -834,7 +834,7 @@
         var caret = '<span style="display:inline-block;width:1.5px;height:1em;background:var(--u-accent);vertical-align:-2px"></span>';
         fld.innerHTML = (multi ? picked.map(chip).join('') : '') + '<span>' + (!multi && !q && picked.length ? esc(picked[0]) : esc(q)) + caret + '</span>';
         ls.innerHTML = hits.length ? hits.map(function (p, i) { return '<button type="button" class="' + (i === h ? 'on' : '') + '"><span class="u-who"><span class="u-av" style="background:' + AV[p] + '">' + p[0] + '</span>' + p + '</span></button>'; }).join('')
-          : create ? '<button type="button" class="on">\'' + esc(q) + '\' 새로 추가</button>' : '<div style="padding:8px 10px;color:var(--u-muted);font-size:13px">맞는 사람이 없습니다</div>';
+          : create ? '<button type="button" class="on">\'' + esc(q) + '\' 새로 추가</button>' : '<div style="padding:8px 10px;color:var(--u-muted);font-size:14px">맞는 사람이 없습니다</div>';
         last = key;
       }
       show(ls, q ? 1 : 0);
@@ -845,12 +845,12 @@
 
   S['date-picker'] = function (st, c) {
     var range = c.mode === '기간', presets = c.presets !== '없음', off = (new Date(2026, 10, 1).getDay() + 6) % 7, DOW = ['일', '월', '화', '수', '목', '금', '토'];
-    var cell = 'display:grid;place-items:center;height:19px;font-size:11.5px;border-radius:4px';
+    var cell = 'display:grid;place-items:center;height:19px;font-size:12px;border-radius:4px';
     st.innerHTML = '<div class="u-pad" style="gap:6px">' +
       '<div class="fv u-btn" style="justify-self:start;min-width:190px"></div>' +
       '<div class="pp" style="display:flex;gap:10px;background:var(--u-panel);border:1px solid var(--u-line);border-radius:var(--u-r-lg);box-shadow:var(--u-shadow);padding:8px;justify-self:start">' +
-        (presets ? '<div style="display:grid;gap:2px;align-content:start;border-right:1px solid var(--u-line);padding-right:8px">' + ['오늘', '이번 주', '이번 달'].map(function (p) { return '<button type="button" class="ps" style="border:0;background:none;text-align:left;padding:4px 8px;border-radius:5px;font-size:12.5px;cursor:pointer;color:var(--u-ink)">' + p + '</button>'; }).join('') + '</div>' : '') +
-        '<div><div style="font-weight:600;font-size:12.5px;margin-bottom:2px">2026년 11월</div><div class="gd" style="display:grid;grid-template-columns:repeat(7,26px);gap:1px">' +
+        (presets ? '<div style="display:grid;gap:2px;align-content:start;border-right:1px solid var(--u-line);padding-right:8px">' + ['오늘', '이번 주', '이번 달'].map(function (p) { return '<button type="button" class="ps" style="border:0;background:none;text-align:left;padding:4px 8px;border-radius:5px;font-size:12px;cursor:pointer;color:var(--u-ink)">' + p + '</button>'; }).join('') + '</div>' : '') +
+        '<div><div style="font-weight:600;font-size:12px;margin-bottom:2px">2026년 11월</div><div class="gd" style="display:grid;grid-template-columns:repeat(7,26px);gap:1px">' +
         ['월', '화', '수', '목', '금', '토', '일'].map(function (d) { return '<span style="' + cell + ';color:var(--u-muted);font-size:11px">' + d + '</span>'; }).join('') +
         new Array(off + 1).join('<span></span>') + Array.apply(null, Array(30)).map(function (_, i) { return '<span class="dd" style="' + cell + (i + 1 === 24 ? ';font-weight:700;text-decoration:underline' : '') + '">' + (i + 1) + '</span>'; }).join('') + '</div></div></div></div>';
     var fv = st.querySelector('.fv'), pp = st.querySelector('.pp'), dd = st.querySelectorAll('.dd'), ps = st.querySelectorAll('.ps');
@@ -979,8 +979,8 @@
   };
 
   S['focus-ring'] = function (st, c) {
-    st.innerHTML = '<div class="u-pad" style="gap:10px"><label style="display:grid;gap:4px;font-size:12px;color:var(--u-muted)">제목<input class="f0" readonly value="환불 사유 선택지에 기타 추가" style="font:inherit;font-size:13.5px;color:var(--u-ink);border:1px solid var(--u-line);border-radius:var(--u-r);padding:6px 8px;background:var(--u-panel);outline:none"></label>' +
-      '<div style="display:flex;gap:14px;align-items:center"><button type="button" class="u-btn primary f1" style="outline:none">저장</button><a href="#" class="f2" style="color:var(--u-accent);font-size:13px;border-radius:3px">도움말</a></div>' + fakes(3) + '</div>' + keycap('Tab');
+    st.innerHTML = '<div class="u-pad" style="gap:10px"><label style="display:grid;gap:4px;font-size:12px;color:var(--u-muted)">제목<input class="f0" readonly value="환불 사유 선택지에 기타 추가" style="font:inherit;font-size:14px;color:var(--u-ink);border:1px solid var(--u-line);border-radius:var(--u-r);padding:6px 8px;background:var(--u-panel);outline:none"></label>' +
+      '<div style="display:flex;gap:14px;align-items:center"><button type="button" class="u-btn primary f1" style="outline:none">저장</button><a href="#" class="f2" style="color:var(--u-accent);font-size:14px;border-radius:3px">도움말</a></div>' + fakes(3) + '</div>' + keycap('Tab');
     var els = [st.querySelector('.f0'), st.querySelector('.f1'), st.querySelector('.f2')], kc = st.querySelector('.kc'), cur = cursor(st);
     var seq = [[0, -1], [900, 0], [1500, 1], [2100, 2]];
     return { ms: 2700, rest: 0.6, at: function (t) {
@@ -1036,7 +1036,7 @@
   S['card-grid'] = function (st, c) {
     var names = ['결제 개편', '정산 자동화', '환불 정책', '앱 결제', '영수증', '간편결제'];
     st.innerHTML = '<div class="u-pad"><div class="cg" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(' + c.min_width_px + 'px,1fr));gap:' + c.gap_px + 'px;border:1px dashed var(--u-line);border-radius:8px;padding:6px">' +
-      names.map(function (n, i) { return card('<b style="font-size:12.5px">' + n + '</b>' + fakes(i % 3 === 0 ? 2 : 1), ';padding:8px 10px'); }).join('') + '</div></div>';
+      names.map(function (n, i) { return card('<b style="font-size:12px">' + n + '</b>' + fakes(i % 3 === 0 ? 2 : 1), ';padding:8px 10px'); }).join('') + '</div></div>';
     var cg = st.querySelector('.cg');
     return { ms: 3400, rest: 0.1, at: function (t) {
       var ms = t * 3400, full = st.clientWidth - 28, w = lerp(full, Math.max(150, full * 0.42), ease.inOut(seg(ms, 400, 1400)) - ease.inOut(seg(ms, 2000, 3000)));
@@ -1086,7 +1086,7 @@
   S['sparkline'] = function (st, c) {
     var all = series(5, 34, 20, 9), end = c.endpoint === '끝점 강조';
     st.innerHTML = '<div class="u-pad" style="gap:12px">' + card('<span style="font-size:12px;color:var(--u-muted)">결제 건수 · 지난 30일</span><div style="display:flex;align-items:center;gap:12px;justify-content:space-between"><b class="v" style="font-size:20px;font-variant-numeric:tabular-nums"></b><span class="s1"></span></div>') +
-      '<span style="font-size:11.5px;color:var(--u-muted)">같은 Sparkline을 크게 키워 봄</span><div class="s2" style="padding:6px 4px"></div></div>';
+      '<span style="font-size:12px;color:var(--u-muted)">같은 Sparkline을 크게 키워 봄</span><div class="s2" style="padding:6px 4px"></div></div>';
     var v = st.querySelector('.v'), s1 = st.querySelector('.s1'), s2 = st.querySelector('.s2');
     return { ms: 3200, rest: 0.2, at: function (t) {
       var ms = t * 3200, shift = Math.min(4, Math.floor(ms / 700)), win = all.slice(shift, shift + 30);
@@ -1120,7 +1120,7 @@
   var STAT = { ok: ['✓', '정상'], warn: ['!', '응답 느림'], danger: ['✕', '오류 증가'], info: ['i', '점검 예정'] };
   UI.STAT = STAT;
   function statHTML(kind, word) {
-    return '<span style="display:inline-flex;align-items:center;gap:6px;font-size:12.5px"><span style="width:18px;height:18px;border-radius:50%;display:inline-grid;place-items:center;font-size:11px;font-weight:800;background:var(--u-' + kind + '-soft);color:var(--u-' + kind + ')">' + STAT[kind][0] + '</span><b style="font-weight:600">' + (word || STAT[kind][1]) + '</b></span>';
+    return '<span style="display:inline-flex;align-items:center;gap:6px;font-size:12px"><span style="width:18px;height:18px;border-radius:50%;display:inline-grid;place-items:center;font-size:11px;font-weight:800;background:var(--u-' + kind + '-soft);color:var(--u-' + kind + ')">' + STAT[kind][0] + '</span><b style="font-weight:600">' + (word || STAT[kind][1]) + '</b></span>';
   }
   UI.statHTML = statHTML;
   S['semantic-color'] = function (st, c) {
@@ -1142,11 +1142,11 @@
 
   S['banner'] = function (st, c) {
     var canClose = c.dismiss === '닫기 단추', top = c.scope === '화면 맨 위';
-    var band = '<div class="bw" style="overflow:hidden"><div class="bn" role="status" style="display:flex;align-items:center;gap:8px;padding:8px 12px;background:var(--u-warn-soft);color:var(--u-ink);font-size:12.5px' + (top ? '' : ';border-radius:8px 8px 0 0') + '">' +
+    var band = '<div class="bw" style="overflow:hidden"><div class="bn" role="status" style="display:flex;align-items:center;gap:8px;padding:8px 12px;background:var(--u-warn-soft);color:var(--u-ink);font-size:12px' + (top ? '' : ';border-radius:8px 8px 0 0') + '">' +
       '<span style="width:18px;height:18px;border-radius:50%;display:inline-grid;place-items:center;font-size:11px;font-weight:800;background:var(--u-warn);color:var(--u-panel);flex:none">!</span><span style="flex:1;min-width:0">11월 30일 22시부터 점검</span><a href="#" style="color:var(--u-ink);white-space:nowrap">자세히</a>' +
       (canClose ? '<button type="button" class="x u-icon" aria-label="닫기">×</button>' : '') + '</div></div>';
     st.innerHTML = '<div style="position:absolute;inset:0;display:grid;grid-template-rows:auto auto 1fr">' +
-      '<div style="display:flex;align-items:center;gap:8px;padding:8px 12px;border-bottom:1px solid var(--u-line);background:var(--u-panel);font-weight:700;font-size:12.5px">결제 대시보드</div>' + (top ? band : '<span></span>') +
+      '<div style="display:flex;align-items:center;gap:8px;padding:8px 12px;border-bottom:1px solid var(--u-line);background:var(--u-panel);font-weight:700;font-size:12px">결제 대시보드</div>' + (top ? band : '<span></span>') +
       '<div style="padding:12px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;align-content:start">' +
         '<div style="background:var(--u-panel);border:1px solid var(--u-line);border-radius:8px;overflow:hidden">' + (top ? '' : band) + '<div style="padding:10px;display:grid;gap:6px">' + fakes(3) + '</div></div>' +
         card(fakes(3)) + '</div></div>';
@@ -1166,7 +1166,7 @@
 
   S['error-state'] = function (st, c) {
     var whole = c.scope === '화면 전체', retry = c.retry === '다시 시도 단추', s = series(2, 12, 10, 5);
-    var errBody = WARN_ICO + '<b style="font-size:13px">차트를 불러오지 못했습니다</b><span style="font-size:12px;color:var(--u-muted)">서버 응답이 늦습니다 (504)</span>' + (retry ? '<button type="button" class="u-btn rt">다시 시도</button>' : '');
+    var errBody = WARN_ICO + '<b style="font-size:14px">차트를 불러오지 못했습니다</b><span style="font-size:12px;color:var(--u-muted)">서버 응답이 늦습니다 (504)</span>' + (retry ? '<button type="button" class="u-btn rt">다시 시도</button>' : '');
     st.innerHTML = '<div class="u-pad" style="grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;height:100%">' +
       [0, 1, 2].map(function (i) { return '<div class="cd" style="position:relative;background:var(--u-panel);border:1px solid var(--u-line);border-radius:10px;padding:10px;display:grid;gap:6px;align-content:start;min-height:150px"><span style="font-size:12px;color:var(--u-muted)">' + ['결제 건수', '환불 사유', '정산 대기'][i] + '</span><div class="bd" style="display:grid;place-items:center;min-height:100px"></div></div>'; }).join('') + '</div>' +
       (whole ? '<div class="wh" style="position:absolute;inset:0;background:var(--u-bg);display:grid;place-items:center"><div class="u-empty" style="gap:8px">' + errBody + '</div></div>' : '');
@@ -1191,7 +1191,7 @@
 
   S['spinner'] = function (st, c) {
     var size = c.size_px, d = c.delay_ms, reqs = [[300, 1800], [2300, 2500]];
-    st.innerHTML = '<div class="u-pad" style="gap:12px">' + fakes(3) + '<div style="display:flex;align-items:center;gap:12px;min-height:44px"><button type="button" class="u-btn primary sv" style="min-width:76px;justify-content:center">저장</button><span class="ss" style="display:inline-flex;align-items:center;gap:8px;font-size:13px;color:var(--u-muted)"></span></div>' + fakes(3) + '</div>';
+    st.innerHTML = '<div class="u-pad" style="gap:12px">' + fakes(3) + '<div style="display:flex;align-items:center;gap:12px;min-height:44px"><button type="button" class="u-btn primary sv" style="min-width:76px;justify-content:center">저장</button><span class="ss" style="display:inline-flex;align-items:center;gap:8px;font-size:14px;color:var(--u-muted)"></span></div>' + fakes(3) + '</div>';
     var sv = st.querySelector('.sv'), ss = st.querySelector('.ss');
     return { ms: 3000, rest: 0.33, at: function (t) {
       var ms = t * 3000, r = reqs.filter(function (q) { return ms >= q[0] && ms < q[1]; })[0], done = reqs.filter(function (q) { return ms >= q[1] && ms < q[1] + 400; })[0];
@@ -1221,7 +1221,7 @@
   var COLS = [['todo', '할 일'], ['prog', '진행 중'], ['rev', '검토'], ['done', '완료']];
   UI.COLS = COLS;
   function kcard(it, extra) {
-    return '<div class="kc" style="background:var(--u-panel);border:1px solid var(--u-line);border-radius:8px;padding:6px 8px;display:grid;gap:2px;font-size:11.5px;line-height:1.35' + (extra || '') + '"><span style="font-family:var(--u-mono);font-size:10.5px;color:var(--u-muted)">#' + it.n + '</span><span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">' + esc(it.t) + '</span></div>';
+    return '<div class="kc" style="background:var(--u-panel);border:1px solid var(--u-line);border-radius:8px;padding:6px 8px;display:grid;gap:2px;font-size:12px;line-height:1.35' + (extra || '') + '"><span style="font-family:var(--u-mono);font-size:10.5px;color:var(--u-muted)">#' + it.n + '</span><span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">' + esc(it.t) + '</span></div>';
   }
 
   S['kanban-board'] = function (st, c) {
@@ -1229,7 +1229,7 @@
     var start = { todo: [ISSUES[2], ISSUES[8]], prog: [ISSUES[0], ISSUES[3]], rev: [ISSUES[1]], done: [ISSUES[5], ISSUES[7]] };
     st.innerHTML = '<div class="bd" style="position:absolute;inset:10px;display:grid;gap:6px">' + COLS.map(function (k) {
       return '<div class="col" data-k="' + k[0] + '" style="background:var(--u-hover);border-radius:8px;padding:6px;display:grid;gap:5px;align-content:start;min-width:0;overflow:hidden">' +
-        '<div class="hd" style="display:flex;gap:4px;align-items:center;font-size:11.5px;font-weight:700;white-space:nowrap"><span class="nm">' + k[1] + '</span>' + (count ? '<span class="ct" style="font-weight:400;color:var(--u-muted);font-family:var(--u-mono)"></span>' : '') + (fold ? '<span class="fb" style="margin-left:auto;color:var(--u-muted)">⇤</span>' : '') + '</div><div class="ls" style="display:grid;gap:5px"></div></div>';
+        '<div class="hd" style="display:flex;gap:4px;align-items:center;font-size:12px;font-weight:700;white-space:nowrap"><span class="nm">' + k[1] + '</span>' + (count ? '<span class="ct" style="font-weight:400;color:var(--u-muted);font-family:var(--u-mono)"></span>' : '') + (fold ? '<span class="fb" style="margin-left:auto;color:var(--u-muted)">⇤</span>' : '') + '</div><div class="ls" style="display:grid;gap:5px"></div></div>';
     }).join('') + '</div><div class="gh" style="position:absolute;z-index:5;pointer-events:none"></div>';
     var bd = st.querySelector('.bd'), cols = {}, gh = st.querySelector('.gh'), last = '';
     st.querySelectorAll('.col').forEach(function (el) { cols[el.getAttribute('data-k')] = el; });
@@ -1265,7 +1265,7 @@
   S['drag-and-drop'] = function (st, c) {
     var H = 40, items = ['환불 화면 시안 확인', '결제 실패 문구 정하기', '영수증 메일 예시', '정산 표 열 순서', '배포 일정 공유'], handleOnly = c.handle === '손잡이(⠿)로만', line = c.placeholder === '선';
     st.innerHTML = '<div style="position:absolute;inset:14px"><div class="lst" style="position:relative;height:' + (H * items.length) + 'px">' + items.map(function (x, i) {
-      return '<div class="it" style="position:absolute;left:0;right:0;height:' + (H - 6) + 'px;display:flex;align-items:center;gap:8px;background:var(--u-panel);border:1px solid var(--u-line);border-radius:8px;padding:0 10px;font-size:13px"><span class="hd" style="color:var(--u-muted);' + (handleOnly ? '' : 'opacity:.35') + '">⠿</span><span>' + (i + 1) + '. ' + x + '</span></div>';
+      return '<div class="it" style="position:absolute;left:0;right:0;height:' + (H - 6) + 'px;display:flex;align-items:center;gap:8px;background:var(--u-panel);border:1px solid var(--u-line);border-radius:8px;padding:0 10px;font-size:14px"><span class="hd" style="color:var(--u-muted);' + (handleOnly ? '' : 'opacity:.35') + '">⠿</span><span>' + (i + 1) + '. ' + x + '</span></div>';
     }).join('') + '<div class="ph" style="position:absolute;left:0;right:0"></div></div></div>' + keycap('Space');
     var its = st.querySelectorAll('.it'), ph = st.querySelector('.ph'), kc = st.querySelector('.kc'), cur = cursor(st);
     ph.style.cssText += line ? ';height:2px;background:var(--u-accent);border-radius:2px' : ';height:' + (H - 6) + 'px;border:1.5px dashed var(--u-accent);border-radius:8px;background:var(--u-accent-soft)';
@@ -1301,8 +1301,8 @@
 
   S['optimistic-update'] = function (st, c) {
     var toastMode = c.rollback === '되돌리고 Toast';
-    st.innerHTML = '<div class="u-pad" style="gap:10px">' + card('<div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><span style="font-family:var(--u-mono);font-size:12px;color:var(--u-muted)">#28</span><span class="sv" style="font-size:12px;color:var(--u-muted)"></span></div><b style="font-size:13.5px">' + esc(ISSUES[1].t) + '</b><div style="display:flex;gap:8px;align-items:center"><span class="pw"></span><button type="button" class="u-btn nx" style="padding:3px 9px;font-size:12px"></button></div><span class="er" style="font-size:12px;color:var(--u-danger)"></span>', ';padding:14px') + fakes(3) + '</div>' +
-      '<div style="position:absolute;right:12px;bottom:12px;left:12px;display:flex;justify-content:flex-end"><div class="u-toast ts" style="font-size:12.5px"><span class="dot err"></span><span>저장하지 못했습니다.</span><button type="button">다시 시도</button></div></div>';
+    st.innerHTML = '<div class="u-pad" style="gap:10px">' + card('<div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><span style="font-family:var(--u-mono);font-size:12px;color:var(--u-muted)">#28</span><span class="sv" style="font-size:12px;color:var(--u-muted)"></span></div><b style="font-size:14px">' + esc(ISSUES[1].t) + '</b><div style="display:flex;gap:8px;align-items:center"><span class="pw"></span><button type="button" class="u-btn nx" style="padding:3px 9px;font-size:12px"></button></div><span class="er" style="font-size:12px;color:var(--u-danger)"></span>', ';padding:14px') + fakes(3) + '</div>' +
+      '<div style="position:absolute;right:12px;bottom:12px;left:12px;display:flex;justify-content:flex-end"><div class="u-toast ts" style="font-size:12px"><span class="dot err"></span><span>저장하지 못했습니다.</span><button type="button">다시 시도</button></div></div>';
     var pw = st.querySelector('.pw'), sv = st.querySelector('.sv'), nx = st.querySelector('.nx'), er = st.querySelector('.er'), ts = st.querySelector('.ts'), cd = st.querySelector('.u-pad > div');
     return { ms: 3400, rest: 0.75, at: function (t) {
       var ms = t * 3400, s = 'todo';
@@ -1322,7 +1322,7 @@
 
   S['scroll-into-view'] = function (st, c) {
     var smooth = c.behavior === '부드럽게', center = c.block === '가운데', fields = ['이름', '이메일', '전화번호', '회사', '부서', '주소', '우편번호', '메모'], bad = 1;
-    st.innerHTML = '<div class="vp" style="position:absolute;inset:0;overflow:hidden"><div class="hd" style="position:absolute;left:0;right:0;top:0;height:38px;z-index:2;display:flex;align-items:center;padding:0 14px;background:var(--u-panel);border-bottom:1px solid var(--u-line);font-weight:700;font-size:13px">신청서 · 고정 머리줄</div>' +
+    st.innerHTML = '<div class="vp" style="position:absolute;inset:0;overflow:hidden"><div class="hd" style="position:absolute;left:0;right:0;top:0;height:38px;z-index:2;display:flex;align-items:center;padding:0 14px;background:var(--u-panel);border-bottom:1px solid var(--u-line);font-weight:700;font-size:14px">신청서 · 고정 머리줄</div>' +
       '<div class="ct" style="position:absolute;left:0;right:0;top:38px;padding:12px 14px;display:grid;gap:10px">' + fields.map(function (f, i) {
         return '<label style="display:grid;gap:3px;font-size:12px;color:var(--u-muted)">' + f + '<span class="fd" style="height:30px;border:1px solid ' + (i === bad ? 'var(--u-danger)' : 'var(--u-line)') + ';border-radius:6px;background:var(--u-panel)"></span>' + (i === bad ? '<span style="color:var(--u-danger)">이메일 형식이 틀렸습니다</span>' : '') + '</label>';
       }).join('') + '<button type="button" class="u-btn primary sv" style="justify-self:start">저장</button></div></div>';
@@ -1355,7 +1355,7 @@
 
   S['scroll-driven-animation'] = function (st, c) {
     var view = c.timeline === 'view()', scale = c.prop === '크기', MS = 3800, PATH = [[300, 0], [2600, 1], [3300, 0.45]];
-    st.innerHTML = '<div class="ct" style="position:absolute;left:0;right:0;top:0;padding:14px 18px;display:grid;gap:12px"><b style="font-size:15px">이렇게 쓰세요</b>' + fakes(2) +
+    st.innerHTML = '<div class="ct" style="position:absolute;left:0;right:0;top:0;padding:14px 18px;display:grid;gap:12px"><b style="font-size:16px">이렇게 쓰세요</b>' + fakes(2) +
       [1, 2, 3].map(function (i) { return featCard(i, 96) + fakes(1); }).join('') + fakes(3) + '</div>' + SBAR;
     var ct = st.querySelector('.ct'), cds = st.querySelectorAll('.cd');
     return { ms: MS, rest: 0.45, at: function (t) {
@@ -1373,7 +1373,7 @@
 
   S['scroll-reveal'] = function (st, c) {
     var dist = +c.distance_px, dur = +c.duration_ms, every = c.once === '들어올 때마다', MS = 4300, PATH = [[300, 0], [1900, 1], [2700, 0.25], [3500, 1]];
-    st.innerHTML = '<div class="ct" style="position:absolute;left:0;right:0;top:0;padding:14px 18px;display:grid;gap:12px"><b style="font-size:15px">이렇게 쓰세요</b>' + fakes(2) +
+    st.innerHTML = '<div class="ct" style="position:absolute;left:0;right:0;top:0;padding:14px 18px;display:grid;gap:12px"><b style="font-size:16px">이렇게 쓰세요</b>' + fakes(2) +
       [1, 2, 3, 4].map(function (i) { return featCard(i, 80) + fakes(1); }).join('') + fakes(2) + '</div>' + SBAR;
     var ct = st.querySelector('.ct'), cds = [].slice.call(st.querySelectorAll('.cd'));
     return { ms: MS, rest: 0.8, at: function (t) {
@@ -1421,9 +1421,9 @@
     var n = +c.steps, slide = c.swap === '밀어 올림', H = 150, PIN = 40, MS = 1200 + n * 900;
     var STEPS = [['요청 쓰기', '용어 이름으로 화면을 말한다', '✎'], ['화면 받기', 'AI가 이름대로 만든다', '▦'], ['이름표로 확인', '부품마다 이름을 붙여 본다', '◎'], ['다듬기', '조절판 값으로 고친다', '✓']].slice(0, n);
     st.innerHTML = '<div class="ct" style="position:absolute;left:0;right:0;top:0;padding:0 16px">' +
-      '<div style="height:70px;display:grid;align-content:center;gap:6px"><b style="font-size:15px">이렇게 동작해요</b>' + fakes(1) + '</div>' +
+      '<div style="height:70px;display:grid;align-content:center;gap:6px"><b style="font-size:16px">이렇게 동작해요</b>' + fakes(1) + '</div>' +
       '<div class="sec" style="position:relative;display:grid;grid-template-columns:1fr 1fr;gap:14px"><div>' +
-        STEPS.map(function (s, i) { return '<div class="tx" style="height:' + H + 'px;display:grid;align-content:center;gap:4px;font-size:12.5px"><b style="font-size:14px">' + (i + 1) + '. ' + s[0] + '</b><span style="color:var(--u-muted)">' + s[1] + '</span></div>'; }).join('') + '</div>' +
+        STEPS.map(function (s, i) { return '<div class="tx" style="height:' + H + 'px;display:grid;align-content:center;gap:4px;font-size:12px"><b style="font-size:14px">' + (i + 1) + '. ' + s[0] + '</b><span style="color:var(--u-muted)">' + s[1] + '</span></div>'; }).join('') + '</div>' +
         '<div class="pin" style="position:absolute;right:0;top:0;width:calc(50% - 7px);height:170px;border-radius:12px;border:1px solid var(--u-line);background:var(--u-panel);overflow:hidden">' +
           STEPS.map(function (s, i) { return '<div class="pg" style="position:absolute;inset:0;display:grid;place-items:center;align-content:center;gap:6px"><span style="font-size:44px;line-height:1;color:var(--u-accent)">' + s[2] + '</span><span style="font-size:12px;color:var(--u-muted)">' + (i + 1) + ' / ' + n + '</span></div>'; }).join('') + '</div>' +
       '</div><div style="padding:16px 0;display:grid;gap:10px">' + fakes(5) + '</div></div>' + SBAR;
@@ -1479,10 +1479,10 @@
   S['scroll-progress'] = function (st, c) {
     var body = c.target === '본문만', ring = c.shape === '맨 위로 단추 둘레 원', MS = 3600, R = 17, L = 2 * Math.PI * R;
     st.innerHTML = '<div class="ct" style="position:absolute;left:0;right:0;top:0;padding-top:34px">' +
-      '<div class="ar" style="padding:12px 18px;display:grid;gap:9px"><b style="font-size:15px">휴대폰으로 화면 요청하는 법</b>' + fakes(16) + '</div>' +
+      '<div class="ar" style="padding:12px 18px;display:grid;gap:9px"><b style="font-size:16px">휴대폰으로 화면 요청하는 법</b>' + fakes(16) + '</div>' +
       '<div style="padding:16px 18px;background:var(--u-side);border-top:1px solid var(--u-line);display:grid;gap:8px;font-size:12px;color:var(--u-muted)">바닥글' + fakes(6) + '</div></div>' +
-      '<div style="position:absolute;left:0;right:0;top:0;height:34px;z-index:3;display:flex;align-items:center;padding:0 14px;background:var(--u-panel);border-bottom:1px solid var(--u-line);font-weight:700;font-size:12.5px">블로그</div>' +
-      (ring ? '<div style="position:absolute;right:14px;bottom:14px;z-index:4;width:44px;height:44px;display:grid;place-items:center"><svg width="44" height="44" viewBox="0 0 44 44" style="position:absolute;inset:0;transform:rotate(-90deg)"><circle cx="22" cy="22" r="' + R + '" fill="var(--u-panel)" stroke="var(--u-line)" stroke-width="' + (+c.height_px) + '"/><circle class="pr" cx="22" cy="22" r="' + R + '" fill="none" stroke="var(--u-accent)" stroke-width="' + (+c.height_px) + '" stroke-linecap="round" stroke-dasharray="' + L.toFixed(1) + '" stroke-dashoffset="' + L.toFixed(1) + '"/></svg><span style="position:relative;font-size:15px;color:var(--u-ink)">↑</span></div>' :
+      '<div style="position:absolute;left:0;right:0;top:0;height:34px;z-index:3;display:flex;align-items:center;padding:0 14px;background:var(--u-panel);border-bottom:1px solid var(--u-line);font-weight:700;font-size:12px">블로그</div>' +
+      (ring ? '<div style="position:absolute;right:14px;bottom:14px;z-index:4;width:44px;height:44px;display:grid;place-items:center"><svg width="44" height="44" viewBox="0 0 44 44" style="position:absolute;inset:0;transform:rotate(-90deg)"><circle cx="22" cy="22" r="' + R + '" fill="var(--u-panel)" stroke="var(--u-line)" stroke-width="' + (+c.height_px) + '"/><circle class="pr" cx="22" cy="22" r="' + R + '" fill="none" stroke="var(--u-accent)" stroke-width="' + (+c.height_px) + '" stroke-linecap="round" stroke-dasharray="' + L.toFixed(1) + '" stroke-dashoffset="' + L.toFixed(1) + '"/></svg><span style="position:relative;font-size:16px;color:var(--u-ink)">↑</span></div>' :
         '<div class="pb" style="position:absolute;left:0;right:0;top:34px;height:' + (+c.height_px) + 'px;z-index:4;background:var(--u-accent);transform-origin:left;transform:scaleX(0)"></div>') + SBAR;
     var ct = st.querySelector('.ct'), ar = st.querySelector('.ar'), pb = st.querySelector('.pb'), pr = st.querySelector('.pr');
     return { ms: MS, rest: 0.5, at: function (t) {
@@ -1525,7 +1525,7 @@
     st.innerHTML = '<div style="position:absolute;inset:0;display:grid;align-content:start;gap:14px;padding-top:14px">' +
       '<div style="' + col + '"><b style="font-size:14px">결제 수단 관리</b>' + fakes(2) + '</div>' +
       '<div class="bd" style="padding:16px 0;background:' + (dark ? 'var(--u-ink)' : 'var(--u-side)') + ';color:' + (dark ? 'var(--u-panel)' : 'var(--u-ink)') + '">' +
-        '<div style="' + (full ? 'padding:0 14px;display:grid;gap:7px' : col) + '"><b style="font-size:13px">자주 묻는 질문</b>' + bars(3, dark ? 'rgb(255 255 255 / 28%)' : 'var(--u-line)') + '</div></div>' +
+        '<div style="' + (full ? 'padding:0 14px;display:grid;gap:7px' : col) + '"><b style="font-size:14px">자주 묻는 질문</b>' + bars(3, dark ? 'rgb(255 255 255 / 28%)' : 'var(--u-line)') + '</div></div>' +
       '<div style="' + col + '">' + fakes(2) + '</div>' +
       '<i class="g" style="position:absolute;top:0;bottom:0;left:16%;border-left:1px dashed var(--u-accent)"></i><i class="g" style="position:absolute;top:0;bottom:0;right:16%;border-left:1px dashed var(--u-accent)"></i></div>';
     var bd = st.querySelector('.bd'), gs = st.querySelectorAll('.g');
@@ -1574,7 +1574,7 @@
   S['sticky-section-header'] = function (st, c) {
     var push = c.swap === '다음 제목이 밀어냄', line = c.look === '붙으면 아래 선', MS = 3800, H = 26;
     var G = [['오늘', ISSUES.slice(0, 3)], ['어제', ISSUES.slice(3, 6)], ['11월 24일', ISSUES.slice(6, 9)], ['11월 20일', ISSUES.slice(9, 12)]];
-    var hs = 'height:' + H + 'px;display:flex;align-items:center;padding:0 14px;font-size:11.5px;font-weight:700;color:var(--u-muted);background:var(--u-side)';
+    var hs = 'height:' + H + 'px;display:flex;align-items:center;padding:0 14px;font-size:12px;font-weight:700;color:var(--u-muted);background:var(--u-side)';
     st.innerHTML = '<div class="ct" style="position:absolute;left:0;right:0;top:0">' + G.map(function (g) {
       return '<div class="gh" style="' + hs + '">' + g[0] + '</div>' + g[1].map(function (it) {
         return '<div style="display:flex;gap:8px;align-items:center;padding:0 14px;height:36px;border-bottom:1px solid var(--u-line);font-size:12px;background:var(--u-panel)"><span style="color:var(--u-muted)">#' + it.n + '</span><span style="flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">' + esc(it.t) + '</span></div>';
@@ -1596,7 +1596,7 @@
 
   S['back-to-top'] = function (st, c) {
     var always = c.show === '늘 보임', smooth = c.move === '부드럽게', MS = 4000;
-    st.innerHTML = '<div class="ct" style="position:absolute;left:0;right:0;top:0;padding:14px 18px;display:grid;gap:9px"><b style="font-size:15px">결제 도움말</b>' + fakes(34) + '</div>' + SBAR +
+    st.innerHTML = '<div class="ct" style="position:absolute;left:0;right:0;top:0;padding:14px 18px;display:grid;gap:9px"><b style="font-size:16px">결제 도움말</b>' + fakes(34) + '</div>' + SBAR +
       '<button type="button" class="bt" aria-label="맨 위로" style="position:absolute;right:14px;bottom:14px;z-index:4;width:34px;height:34px;border-radius:50%;border:1px solid var(--u-line);background:var(--u-panel);box-shadow:var(--u-shadow-sm);font-size:16px;color:var(--u-ink)">↑</button>';
     var ct = st.querySelector('.ct'), bt = st.querySelector('.bt'), cur = cursor(st);
     return { ms: MS, rest: 0.55, at: function (t) {
@@ -1638,7 +1638,7 @@
   S['scroll-spy'] = function (st, c) {
     var bar = c.mark === '왼쪽 막대와 굵은 글', top = c.at === '제목이 맨 위에 닿을 때', MS = 4200, secs = ['시작하기', '결제 수단', '환불', '정산', '문의'];
     st.innerHTML = '<div style="position:absolute;left:0;top:0;bottom:0;right:34%;overflow:hidden"><div class="ct" style="position:absolute;left:0;right:0;top:0;padding:12px 16px;display:grid;gap:8px">' + secs.map(function (s, i) {
-      return '<h4 class="sh" style="margin:8px 0 0;font-size:13.5px">' + s + '</h4>' + fakes(i === secs.length - 1 ? 2 : 6);
+      return '<h4 class="sh" style="margin:8px 0 0;font-size:14px">' + s + '</h4>' + fakes(i === secs.length - 1 ? 2 : 6);
     }).join('') + '</div></div>' +
       '<nav style="position:absolute;right:0;top:0;bottom:0;width:34%;border-left:1px solid var(--u-line);padding:12px 10px;display:grid;gap:2px;align-content:start;font-size:12px"><span style="font-size:10.5px;color:var(--u-muted);margin-bottom:4px">이 페이지</span>' +
         secs.map(function (s) { return '<span class="ti" style="padding:3px 8px;border-left:3px solid transparent;color:var(--u-muted)">' + s + '</span>'; }).join('') + '</nav>' +
@@ -1688,7 +1688,7 @@
     var cols = ['주문 번호', '결제일', '금액', '수단', '상태', '환불액', '정산일', '담당'];
     var rows = [['#3101', '11.24', '42,000', '카드', '완료', '0', '11.26', '민지'], ['#3097', '11.23', '18,500', '계좌', '환불', '18,500', '11.25', '준호'], ['#3090', '11.21', '7,900', '카드', '완료', '0', '11.23', '서연'], ['#3088', '11.20', '120,000', '카드', '부분 환불', '30,000', '11.22', '도윤']];
     function line(r, hd) { return '<div style="display:flex;border-bottom:1px solid var(--u-line)">' + r.map(function (v) { return '<span style="flex:none;width:' + CW + 'px;padding:7px 10px;white-space:nowrap;font-size:' + (hd ? '11px;font-weight:700;color:var(--u-muted)' : '12px') + '">' + v + '</span>'; }).join('') + '</div>'; }
-    st.innerHTML = '<div class="u-pad"><b style="font-size:13px">환불 내역</b><div class="bx" style="position:relative;border:1px solid var(--u-line);border-radius:8px;background:var(--u-panel);overflow:hidden">' +
+    st.innerHTML = '<div class="u-pad"><b style="font-size:14px">환불 내역</b><div class="bx" style="position:relative;border:1px solid var(--u-line);border-radius:8px;background:var(--u-panel);overflow:hidden">' +
       '<div class="tb" style="width:max-content">' + line(cols, 1) + rows.map(function (r) { return line(r); }).join('') + '</div>' +
       '<i class="el" style="position:absolute;top:0;bottom:0;left:0;width:28px;pointer-events:none;background:linear-gradient(to right, ' + g + ')"></i>' +
       '<i class="er" style="position:absolute;top:0;bottom:0;right:0;width:28px;pointer-events:none;background:linear-gradient(to left, ' + g + ')"></i></div></div>';
@@ -1716,11 +1716,11 @@
     var box = c.frame === '테두리 상자', bold = c.legend === '굵은 제목', MS = 3000;
     function fs(name, fields) {
       return '<fieldset class="fs" style="margin:0;min-width:0;display:grid;gap:7px;' + (box ? 'border:1px solid var(--u-line);border-radius:10px;padding:6px 12px 12px' : 'border:0;padding:0') + '">' +
-        '<legend style="' + (box ? 'padding:0 4px;' : 'padding:0 0 2px;') + (bold ? 'font-weight:700;font-size:13px;color:var(--u-ink)' : 'font-size:11.5px;color:var(--u-muted)') + '">' + name + '</legend>' +
+        '<legend style="' + (box ? 'padding:0 4px;' : 'padding:0 0 2px;') + (bold ? 'font-weight:700;font-size:14px;color:var(--u-ink)' : 'font-size:12px;color:var(--u-muted)') + '">' + name + '</legend>' +
         fields.map(function (f) { return '<label style="display:grid;grid-template-columns:60px minmax(0,1fr);align-items:center;gap:8px;font-size:12px;color:var(--u-muted)">' + f + '<span class="in" style="height:24px;border:1px solid var(--u-line);border-radius:6px;background:var(--u-panel)"></span></label>'; }).join('') + '</fieldset>';
     }
     st.innerHTML = '<div class="u-pad" style="gap:12px">' + fs('배송지 주소', ['주소']) + fs('청구지 주소', ['우편번호', '주소']) + '</div>' +
-      '<div class="sr" style="position:absolute;left:12px;right:12px;bottom:10px;padding:6px 10px;border-radius:8px;background:var(--u-ink);color:var(--u-panel);font-size:11.5px">읽기 프로그램: "청구지 주소, 묶음. 우편번호, 입력칸"</div>';
+      '<div class="sr" style="position:absolute;left:12px;right:12px;bottom:10px;padding:6px 10px;border-radius:8px;background:var(--u-ink);color:var(--u-panel);font-size:12px">읽기 프로그램: "청구지 주소, 묶음. 우편번호, 입력칸"</div>';
     var fss = st.querySelectorAll('.fs'), lgs = st.querySelectorAll('legend'), k = st.querySelectorAll('.in')[1], sr = st.querySelector('.sr');
     return { ms: MS, rest: 0.75, at: function (t) {
       var ms = t * MS, p = ease.out(seg(ms, 300, 900)), foc = ms > 1300;
@@ -1734,11 +1734,11 @@
 
   S['button-group'] = function (st, c) {
     var one = c.kind === '하나만 켜짐', arrows = c.keys === '화살표 키로 이동', MS = 3600, B = one ? ['휴대폰', '태블릿', 'PC'] : ['되돌리기', '다시 하기', '초기화'];
-    st.innerHTML = '<div class="u-pad" style="gap:12px"><div style="display:flex;align-items:center;gap:10px"><b style="font-size:13px">미리보기</b><span style="flex:1"></span>' +
+    st.innerHTML = '<div class="u-pad" style="gap:12px"><div style="display:flex;align-items:center;gap:10px"><b style="font-size:14px">미리보기</b><span style="flex:1"></span>' +
       '<div role="toolbar" aria-label="미리보기 도구" style="display:inline-flex;border:1px solid var(--u-line);border-radius:8px;overflow:hidden;background:var(--u-panel)">' +
         B.map(function (b, i) { return '<button type="button" class="bb" style="border:0;' + (i ? 'border-left:1px solid var(--u-line);' : '') + 'background:transparent;padding:6px 12px;font-size:12px;color:var(--u-ink)">' + b + '</button>'; }).join('') + '</div></div>' +
       '<div class="pv" style="justify-self:center;width:90px;height:120px;border:1px solid var(--u-line);border-radius:10px;background:var(--u-panel);display:grid;gap:6px;padding:12px;align-content:start;box-sizing:border-box">' + fakes(4) + '</div>' +
-      '<div class="ky" style="justify-self:center;display:flex;align-items:center;gap:6px;min-height:20px;font-size:11.5px;color:var(--u-muted)"></div></div>';
+      '<div class="ky" style="justify-self:center;display:flex;align-items:center;gap:6px;min-height:20px;font-size:12px;color:var(--u-muted)"></div></div>';
     var bb = st.querySelectorAll('.bb'), pv = st.querySelector('.pv'), ky = st.querySelector('.ky');
     var KEYS = [[400, 'Tab', 0], [1100, arrows ? '→' : 'Tab', 1], [1800, arrows ? '→' : 'Tab', 2], [2400, 'Space', 2]];
     return { ms: MS, rest: 0.8, at: function (t) {
@@ -1759,7 +1759,7 @@
 
   S['chip-group'] = function (st, c) {
     var multi = c.pick === '여러 개', wrap = c.wrap === '넘치면 다음 줄', MS = 3400, C = ['결제', '환불', '정산', '보안', '소식', '이벤트', '점검'];
-    st.innerHTML = '<div class="u-pad" style="gap:10px"><b style="font-size:13px">받을 알림</b>' +
+    st.innerHTML = '<div class="u-pad" style="gap:10px"><b style="font-size:14px">받을 알림</b>' +
       '<div class="vp" style="position:relative;' + (wrap ? '' : 'overflow:hidden') + '"><div class="row" role="group" aria-label="받을 알림" style="display:flex;gap:6px;' + (wrap ? 'flex-wrap:wrap' : 'width:max-content') + '">' +
         C.map(function (x) { return '<button type="button" class="ch" style="display:inline-flex;align-items:center;gap:4px;border:1px solid var(--u-line);border-radius:999px;padding:5px 12px;font-size:12px;background:var(--u-panel);color:var(--u-ink)"><span style="display:none">✓</span>' + x + '</button>'; }).join('') + '</div>' +
         (wrap ? '' : '<i style="position:absolute;right:0;top:0;bottom:0;width:30px;background:linear-gradient(to left, var(--u-bg), transparent)"></i>') + '</div>' +
@@ -1785,10 +1785,10 @@
   S['description-list'] = function (st, c) {
     var side = c.layout === '이름 왼쪽 · 값 오른쪽', copy = c.copy === '값 복사 단추', MS = 2800, line = ';padding:7px 0;border-bottom:1px solid var(--u-line)';
     var D = [['이름', '김민지'], ['메일', 'minji@example.com'], ['휴대폰', '010-****-1234'], ['마지막 변경', '11월 26일']];
-    st.innerHTML = '<div class="u-pad"><div style="background:var(--u-panel);border:1px solid var(--u-line);border-radius:10px;padding:10px 14px"><b style="font-size:13px">알림을 받는 계정</b>' +
+    st.innerHTML = '<div class="u-pad"><div style="background:var(--u-panel);border:1px solid var(--u-line);border-radius:10px;padding:10px 14px"><b style="font-size:14px">알림을 받는 계정</b>' +
       '<dl style="margin:6px 0 0;display:grid;' + (side ? 'grid-template-columns:86px minmax(0,1fr)' : 'grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 16px') + '">' + D.map(function (d, i) {
         var dt = '<dt class="it" style="font-size:' + (side ? 12 : 11) + 'px;color:var(--u-muted)' + (side ? line : '') + '">' + d[0] + '</dt>';
-        var dd = '<dd class="it" style="margin:0;font-size:12.5px;display:flex;align-items:center;gap:6px;min-width:0' + (side ? line : '') + '"><span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">' + d[1] + '</span>' + (copy && i === 1 ? '<button type="button" class="cp u-btn" style="padding:1px 7px;font-size:11px">복사</button>' : '') + '</dd>';
+        var dd = '<dd class="it" style="margin:0;font-size:12px;display:flex;align-items:center;gap:6px;min-width:0' + (side ? line : '') + '"><span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">' + d[1] + '</span>' + (copy && i === 1 ? '<button type="button" class="cp u-btn" style="padding:1px 7px;font-size:11px">복사</button>' : '') + '</dd>';
         return side ? dt + dd : '<div class="it" style="display:grid;gap:2px;min-width:0">' + dt.replace('class="it" ', '') + dd.replace('class="it" ', '') + '</div>';
       }).join('') + '</dl></div><div class="tc" style="font-size:12px;color:var(--u-ok)"></div></div>';
     var its = st.querySelectorAll('.it'), cp = st.querySelector('.cp'), tc = st.querySelector('.tc'), cur = cursor(st), per = side ? 2 : 1;
@@ -1813,7 +1813,7 @@
     st.innerHTML = '<div style="position:absolute;inset:0;padding:' + (inset ? '10px 14px' : '6px 0') + ';display:grid;gap:' + (inset ? 8 : 2) + 'px;align-content:start">' + G.map(function (g) {
       return '<div class="gp" style="display:grid;gap:4px"><span style="font-size:11px;color:var(--u-muted);padding:' + (inset ? '0 4px' : '6px 14px 0') + '">' + g[0] + '</span>' +
         '<div style="background:var(--u-panel);overflow:hidden;' + (inset ? 'border:1px solid var(--u-line);border-radius:10px' : 'border-top:1px solid var(--u-line);border-bottom:1px solid var(--u-line)') + '">' + g[1].map(function (r, i) {
-          return '<div class="rw" style="display:flex;align-items:center;justify-content:space-between;gap:8px;padding:7px 14px;min-height:20px;font-size:12.5px' + (i ? ';border-top:1px solid var(--u-line)' : '') + '"><span>' + r[0] + '</span>' + right(r[1]) + '</div>';
+          return '<div class="rw" style="display:flex;align-items:center;justify-content:space-between;gap:8px;padding:7px 14px;min-height:20px;font-size:12px' + (i ? ';border-top:1px solid var(--u-line)' : '') + '"><span>' + r[0] + '</span>' + right(r[1]) + '</div>';
         }).join('') + '</div></div>';
     }).join('') + '</div>';
     var gp = st.querySelectorAll('.gp'), rw = st.querySelectorAll('.rw')[1], sw = st.querySelectorAll('.u-switch')[1], cur = cursor(st);
@@ -1829,12 +1829,12 @@
 
   S['split-view'] = function (st, c) {
     var min = c.limit === '최소 폭 있음', kb = c.keys === '화살표 키로도', MS = 4200;
-    function pane(name, n, bg) { return '<div style="padding:12px;display:grid;gap:7px;align-content:start;overflow:hidden;min-width:0' + (bg ? ';background:var(--u-panel)' : '') + '"><b style="font-size:12.5px;white-space:nowrap">' + name + '</b>' + fakes(n) + '</div>'; }
+    function pane(name, n, bg) { return '<div style="padding:12px;display:grid;gap:7px;align-content:start;overflow:hidden;min-width:0' + (bg ? ';background:var(--u-panel)' : '') + '"><b style="font-size:12px;white-space:nowrap">' + name + '</b>' + fakes(n) + '</div>'; }
     st.innerHTML = '<div class="sp" style="position:absolute;inset:0;display:grid;grid-template-columns:50% 8px minmax(0,1fr)">' + pane('알림 설정', 7) +
       '<div class="dv" role="separator" aria-orientation="vertical" style="display:grid;place-items:center;background:var(--u-bg);border-left:1px solid var(--u-line);border-right:1px solid var(--u-line)"><i style="width:2px;height:22px;border-radius:2px;background:var(--u-muted);opacity:.6"></i></div>' +
       pane('미리보기', 5, 1) + '</div>' +
       '<div class="wd" style="position:absolute;top:8px;transform:translateX(-50%);font:600 11px var(--u-mono);padding:1px 6px;border-radius:4px;background:var(--u-ink);color:var(--u-panel);opacity:0;z-index:3"></div>' +
-      '<div class="ky" style="position:absolute;left:0;right:0;bottom:10px;display:flex;justify-content:center;gap:6px;font-size:11.5px;color:var(--u-muted)"></div>';
+      '<div class="ky" style="position:absolute;left:0;right:0;bottom:10px;display:flex;justify-content:center;gap:6px;font-size:12px;color:var(--u-muted)"></div>';
     var sp = st.querySelector('.sp'), dv = st.querySelector('.dv'), wd = st.querySelector('.wd'), ky = st.querySelector('.ky'), cur = cursor(st);
     return { ms: MS, rest: 0.9, at: function (t) {
       var ms = t * MS, W = st.clientWidth, lo = min ? Math.min(W * 0.3, 120) : 0, hi = W - 8 - lo;
@@ -1919,11 +1919,11 @@
 
   S['scroll-snap'] = function (st, c) {
     var hard = c.type === 'mandatory', mid = c.align === 'center', MS = 4400, CW = 150, G = 10, P = 14;
-    st.innerHTML = '<div class="u-pad" style="padding:14px 0;gap:10px"><b style="font-size:13px;padding:0 14px">함께 보면 좋은 상품</b>' +
+    st.innerHTML = '<div class="u-pad" style="padding:14px 0;gap:10px"><b style="font-size:14px;padding:0 14px">함께 보면 좋은 상품</b>' +
       '<div class="vp" style="position:relative;height:150px;overflow:hidden"><div class="row" style="position:absolute;left:0;top:0;display:flex;gap:' + G + 'px;padding:0 ' + P + 'px">' +
         GOODS.slice(0, 7).map(function (g, i) { return '<div style="flex:0 0 ' + CW + 'px;height:150px;border-radius:10px;border:1px solid var(--u-line);background:var(--u-panel);display:grid;grid-template-rows:96px auto auto;gap:4px;padding:6px;box-sizing:border-box;overflow:hidden"><div style="border-radius:6px;background:' + ph(i) + '"></div><b style="font-size:12px">' + g + '</b><span style="font-size:11px;color:var(--u-muted)">' + (39 + i * 7) + ',000원</span></div>'; }).join('') + '</div>' +
         '<i class="sl" style="position:absolute;top:-4px;bottom:-4px;width:0;border-left:2px dashed var(--u-accent);opacity:.7"></i></div>' +
-      '<div class="nt" style="font-size:11.5px;color:var(--u-muted);padding:0 14px"></div></div>';
+      '<div class="nt" style="font-size:12px;color:var(--u-muted);padding:0 14px"></div></div>';
     var row = st.querySelector('.row'), sl = st.querySelector('.sl'), nt = st.querySelector('.nt'), cur = cursor(st);
     return { ms: MS, rest: 0.92, at: function (t) {
       var ms = t * MS, W = st.clientWidth, line = mid ? W / 2 : P, step = CW + G;
@@ -1949,12 +1949,12 @@
     var SL = ['겨울 패딩 기획전', '니트 30% 할인', '부츠 새로 들어옴', '무료배송 주간', '장갑·비니 묶음'];
     function arrow(cls, ch, lb) { return '<button type="button" class="' + cls + '" aria-label="' + lb + '" style="position:absolute;top:50%;margin-top:-15px;width:30px;height:30px;border-radius:50%;border:1px solid var(--u-line);background:var(--u-panel);box-shadow:var(--u-shadow-sm);font-size:14px;color:var(--u-ink);z-index:2">' + ch + '</button>'; }
     st.innerHTML = '<div class="u-pad" style="gap:8px"><div class="vp" style="position:relative;height:168px;border-radius:10px;overflow:hidden">' +
-      '<div class="tr" style="display:flex;height:100%">' + SL.map(function (s, i) { return '<div style="flex:0 0 100%;height:100%;background:' + ph(i, 32) + ';display:grid;align-content:end;padding:14px 18px;box-sizing:border-box"><b style="font-size:16px">' + s + '</b><span style="font-size:11.5px;color:var(--u-muted)">12월 1일까지</span></div>'; }).join('') + '</div>' +
+      '<div class="tr" style="display:flex;height:100%">' + SL.map(function (s, i) { return '<div style="flex:0 0 100%;height:100%;background:' + ph(i, 32) + ';display:grid;align-content:end;padding:14px 18px;box-sizing:border-box"><b style="font-size:16px">' + s + '</b><span style="font-size:12px;color:var(--u-muted)">12월 1일까지</span></div>'; }).join('') + '</div>' +
       arrow('pv', '‹', '이전 기획전').replace('position:absolute;', 'position:absolute;left:8px;') + arrow('nx', '›', '다음 기획전').replace('position:absolute;', 'position:absolute;right:8px;') +
       (auto ? '<button type="button" class="pa" aria-label="자동 넘김 멈춤" style="position:absolute;right:8px;top:8px;height:24px;padding:0 9px;border-radius:12px;border:0;background:var(--u-ink);color:var(--u-panel);font-size:11px;z-index:2"></button>' : '') + '</div>' +
       '<div class="mk" style="display:flex;justify-content:center;align-items:center;gap:6px;height:16px;font:600 12px var(--u-mono);color:var(--u-muted)">' +
         (dots ? SL.map(function () { return '<i class="dt" style="display:block;height:7px;border-radius:4px;background:var(--u-line)"></i>'; }).join('') : '<span class="no"></span>') + '</div>' +
-      '<div class="ky" style="display:flex;justify-content:center;gap:6px;min-height:20px;font-size:11.5px;color:var(--u-muted)"></div></div>';
+      '<div class="ky" style="display:flex;justify-content:center;gap:6px;min-height:20px;font-size:12px;color:var(--u-muted)"></div></div>';
     var tr = st.querySelector('.tr'), pv = st.querySelector('.pv'), nx = st.querySelector('.nx'), pa = st.querySelector('.pa'), dt = st.querySelectorAll('.dt'), no = st.querySelector('.no'), ky = st.querySelector('.ky'), cur = cursor(st);
     // 손으로 넘김: 다음 → 다음 → ← 키 / 자동: 1.1초마다 넘기다 멈춤을 누름
     var STEPS = auto ? [[1100, 1], [2200, 2], [3300, 3]] : [[1000, 1], [2000, 2], [3200, 1]], PAUSE = 3900;
@@ -1978,11 +1978,11 @@
 
   S['peek'] = function (st, c) {
     var px = +c.peek_px || 0, both = c.edge === '양쪽(가운데 카드)', MS = 3800, G = 10, P = 14;
-    st.innerHTML = '<div class="u-pad" style="padding:14px 0;gap:10px"><b style="font-size:13px;padding:0 14px">최근 본 상품</b>' +
+    st.innerHTML = '<div class="u-pad" style="padding:14px 0;gap:10px"><b style="font-size:14px;padding:0 14px">최근 본 상품</b>' +
       '<div class="vp" style="position:relative;height:150px;overflow:hidden"><div class="row" style="position:absolute;left:0;top:0;display:flex;gap:' + G + 'px">' +
         GOODS.slice(0, 6).map(function (g, i) { return '<div class="pc" style="flex:0 0 auto;height:150px;border-radius:10px;border:1px solid var(--u-line);background:var(--u-panel);display:grid;grid-template-rows:96px auto auto;gap:4px;padding:6px;box-sizing:border-box;overflow:hidden"><div style="border-radius:6px;background:' + ph(i + 2) + '"></div><b style="font-size:12px;white-space:nowrap">' + g + '</b><span style="font-size:11px;color:var(--u-muted)">' + (52 + i * 6) + ',000원</span></div>'; }).join('') + '</div>' +
         '<i class="hl" style="position:absolute;top:0;height:150px;border:2px dashed var(--u-accent);border-radius:10px;box-sizing:border-box;pointer-events:none"></i></div>' +
-      '<div class="nt" style="font-size:11.5px;color:var(--u-muted);padding:0 14px"></div></div>';
+      '<div class="nt" style="font-size:12px;color:var(--u-muted);padding:0 14px"></div></div>';
     var row = st.querySelector('.row'), pc = st.querySelectorAll('.pc'), hl = st.querySelector('.hl'), nt = st.querySelector('.nt'), cur = cursor(st);
     return { ms: MS, rest: 0.3, at: function (t) {
       var ms = t * MS, W = st.clientWidth, cw = both ? W - 2 * (px + G) : W - P - px - G, step = cw + G, start = both ? px + G : P;
@@ -2009,7 +2009,7 @@
         (function () { var s = ''; for (var i = 0; i < PER * 5; i++) s += goodRow(i); return s; })() +
         '<div class="sks" style="display:grid;gap:6px">' + skelRow() + skelRow() + '</div>' +
         '<button type="button" class="mb" style="height:30px;border-radius:8px;border:1px solid var(--u-line);background:var(--u-panel);font-size:12px;color:var(--u-ink)">더 보기 · 16 / 120</button>' +
-        '<div class="ft" style="padding:10px;border-radius:8px;background:var(--u-side);font-size:11.5px;color:var(--u-muted)">푸터 · 고객센터 1588-0000 · 배송 안내 · 교환·환불</div></div>' + SBAR + '</div>' +
+        '<div class="ft" style="padding:10px;border-radius:8px;background:var(--u-side);font-size:12px;color:var(--u-muted)">푸터 · 고객센터 1588-0000 · 배송 안내 · 교환·환불</div></div>' + SBAR + '</div>' +
       '<div class="bk" style="position:absolute;left:50%;top:44%;transform:translateX(-50%);z-index:4;padding:6px 12px;border-radius:8px;background:var(--u-toast-bg);color:var(--u-toast-fg);font-size:12px;white-space:nowrap"></div>';
     var vp = st.querySelector('.vp'), ct = st.querySelector('.ct'), gr = st.querySelectorAll('.gr'), sks = st.querySelector('.sks'), mb = st.querySelector('.mb'), ft = st.querySelector('.ft'), ad = st.querySelector('.ad'), bk = st.querySelector('.bk');
     return { ms: MS, rest: 0.78, at: function (t) {
@@ -2039,11 +2039,11 @@
 
   S['load-more'] = function (st, c) {
     var showN = c.count === '본 수와 전체(24 / 120)', toNew = c.focus === '새로 붙은 첫 항목으로', MS = 4600, PER = 4, CL = [1200, 3000];
-    st.innerHTML = '<div class="vp" style="position:absolute;inset:0;overflow:hidden"><div class="ct" style="position:absolute;left:0;right:0;top:0;padding:14px;display:grid;gap:6px"><b style="font-size:13px">겨울 아우터 · 120개</b>' +
+    st.innerHTML = '<div class="vp" style="position:absolute;inset:0;overflow:hidden"><div class="ct" style="position:absolute;left:0;right:0;top:0;padding:14px;display:grid;gap:6px"><b style="font-size:14px">겨울 아우터 · 120개</b>' +
       (function () { var s = ''; for (var i = 0; i < PER * 3; i++) s += goodRow(i); return s; })() +
       '<div class="sks" style="display:grid;gap:6px">' + skelRow() + skelRow() + '</div>' +
-      '<div class="cn" style="font-size:11.5px;color:var(--u-muted);text-align:center"></div>' +
-      '<button type="button" class="mb" style="height:32px;border-radius:8px;border:1px solid var(--u-line);background:var(--u-panel);font-size:12.5px;color:var(--u-ink)"></button></div>' + SBAR + '</div>' +
+      '<div class="cn" style="font-size:12px;color:var(--u-muted);text-align:center"></div>' +
+      '<button type="button" class="mb" style="height:32px;border-radius:8px;border:1px solid var(--u-line);background:var(--u-panel);font-size:12px;color:var(--u-ink)"></button></div>' + SBAR + '</div>' +
       '<div class="lv" style="position:absolute;left:50%;top:8px;transform:translateX(-50%);z-index:4;padding:6px 12px;border-radius:8px;background:var(--u-toast-bg);color:var(--u-toast-fg);font-size:12px;white-space:nowrap"></div>';
     var vp = st.querySelector('.vp'), ct = st.querySelector('.ct'), gr = st.querySelectorAll('.gr'), sks = st.querySelector('.sks'), cn = st.querySelector('.cn'), mb = st.querySelector('.mb'), lv = st.querySelector('.lv'), cur = cursor(st);
     return { ms: MS, rest: 0.92, at: function (t) {
@@ -2081,12 +2081,12 @@
     function y0(i) { return same ? i * 30 : top[i]; }
     function at(y) { if (same) return Math.floor(y / 30); var lo = 0, hi = N - 1; while (lo < hi) { var m = (lo + hi + 1) >> 1; if (top[m] <= y) lo = m; else hi = m - 1; } return lo; }
     var TOTAL = y0(N);
-    st.innerHTML = '<div class="u-pad" style="grid-template-columns:minmax(0,1fr) 112px;gap:12px;align-items:start"><div style="display:grid;gap:6px"><b style="font-size:13px">후기 12,480개</b>' +
+    st.innerHTML = '<div class="u-pad" style="grid-template-columns:minmax(0,1fr) 112px;gap:12px;align-items:start"><div style="display:grid;gap:6px"><b style="font-size:14px">후기 12,480개</b>' +
       '<div class="vw" style="position:relative;margin:26px 0;height:' + VH + 'px;border:2px solid var(--u-accent);border-radius:8px;background:var(--u-panel)"><div class="rs" style="position:absolute;left:0;right:0;top:0;bottom:0;clip-path:inset(-26px -2px -26px -2px)"></div>' + SBAR + '</div>' +
       '<span style="font-size:11px;color:var(--u-muted)">파란 틀 = 화면, 흐린 줄 = 미리 그린 줄</span></div>' +
-      '<div style="display:grid;gap:4px;font-size:11.5px;color:var(--u-muted);padding-top:44px"><span>그린 줄</span><b class="dn" style="font:700 20px var(--u-mono);color:var(--u-ink)"></b><span>전체 12,480줄</span><span class="ps" style="margin-top:8px;font-family:var(--u-mono)"></span></div></div>';
+      '<div style="display:grid;gap:4px;font-size:12px;color:var(--u-muted);padding-top:44px"><span>그린 줄</span><b class="dn" style="font:700 20px var(--u-mono);color:var(--u-ink)"></b><span>전체 12,480줄</span><span class="ps" style="margin-top:8px;font-family:var(--u-mono)"></span></div></div>';
     var vw = st.querySelector('.vw'), rs = st.querySelector('.rs'), dn = st.querySelector('.dn'), ps = st.querySelector('.ps'), pool = [];
-    for (var k = 0; k < 24; k++) { var d = document.createElement('div'); d.style.cssText = 'position:absolute;left:6px;right:12px;display:flex;align-items:center;gap:6px;font-size:11.5px;border-bottom:1px solid var(--u-line);white-space:nowrap;overflow:hidden;box-sizing:border-box'; rs.appendChild(d); pool.push(d); }
+    for (var k = 0; k < 24; k++) { var d = document.createElement('div'); d.style.cssText = 'position:absolute;left:6px;right:12px;display:flex;align-items:center;gap:6px;font-size:12px;border-bottom:1px solid var(--u-line);white-space:nowrap;overflow:hidden;box-sizing:border-box'; rs.appendChild(d); pool.push(d); }
     var PATH = [[300, 0], [1500, 0.004], [2600, 0.62], [3300, 0.62]];
     return { ms: MS, rest: 0.95, at: function (t) {
       var ms = t * MS, y = scrollAlong(PATH, ms) * (TOTAL - VH);
@@ -2107,9 +2107,9 @@
 
   S['pull-to-refresh'] = function (st, c) {
     var need = +c.pull_px || 72, btn = c.alt === '새로고침 단추도', MS = 5200, K = 0.55;
-    st.innerHTML = '<div style="position:absolute;left:0;right:0;top:0;height:38px;z-index:3;display:flex;align-items:center;gap:8px;padding:0 14px;background:var(--u-panel);border-bottom:1px solid var(--u-line)"><b style="font-size:13px;flex:1">후기</b>' +
+    st.innerHTML = '<div style="position:absolute;left:0;right:0;top:0;height:38px;z-index:3;display:flex;align-items:center;gap:8px;padding:0 14px;background:var(--u-panel);border-bottom:1px solid var(--u-line)"><b style="font-size:14px;flex:1">후기</b>' +
         (btn ? '<button type="button" class="rb" aria-label="새로고침" style="width:28px;height:28px;border-radius:50%;border:1px solid var(--u-line);background:var(--u-panel);font-size:14px;color:var(--u-ink)">↻</button>' : '') + '</div>' +
-      '<div class="ind" style="position:absolute;left:0;right:0;top:38px;height:0;display:flex;align-items:end;justify-content:center;gap:6px;overflow:hidden;font-size:11.5px;color:var(--u-muted)"><span class="ar" style="display:inline-block;font-size:16px;color:var(--u-accent)">↓</span><span class="it"></span></div>' +
+      '<div class="ind" style="position:absolute;left:0;right:0;top:38px;height:0;display:flex;align-items:end;justify-content:center;gap:6px;overflow:hidden;font-size:12px;color:var(--u-muted)"><span class="ar" style="display:inline-block;font-size:16px;color:var(--u-accent)">↓</span><span class="it"></span></div>' +
       '<div class="ct" style="position:absolute;left:0;right:0;top:38px;padding:8px 14px;display:grid;gap:6px">' + goodRow(9, ';display:none', ' data-new') + goodRow(8, ';display:none', ' data-new') + [0, 1, 2, 3, 4].map(function (i) { return goodRow(i); }).join('') + '</div>' +
       '<div class="lv" style="position:absolute;left:50%;bottom:12px;transform:translateX(-50%);z-index:4;padding:6px 12px;border-radius:8px;background:var(--u-toast-bg);color:var(--u-toast-fg);font-size:12px;white-space:nowrap"></div>';
     var ind = st.querySelector('.ind'), ar = st.querySelector('.ar'), it = st.querySelector('.it'), ct = st.querySelector('.ct'), nw = st.querySelectorAll('[data-new]'), lv = st.querySelector('.lv'), rb = st.querySelector('.rb'), cur = cursor(st);
@@ -2223,7 +2223,7 @@
   S['indent-guide'] = function (st, c) {
     var line = c.line === '세로 안내선', fold = c.fold === '선을 눌러 접기', MS = 4000;
     function cm(who, w, kids) {
-      return '<div class="ig-c" style="display:grid;gap:5px"><div style="display:flex;align-items:center;gap:6px;font-size:11.5px"><i style="width:18px;height:18px;border-radius:50%;background:' + ph(who.charCodeAt(0)) + ';display:grid;place-items:center;font-style:normal;font-size:10px;font-weight:700">' + who[0] + '</i><b>' + who + '</b></div>' +
+      return '<div class="ig-c" style="display:grid;gap:5px"><div style="display:flex;align-items:center;gap:6px;font-size:12px"><i style="width:18px;height:18px;border-radius:50%;background:' + ph(who.charCodeAt(0)) + ';display:grid;place-items:center;font-style:normal;font-size:10px;font-weight:700">' + who[0] + '</i><b>' + who + '</b></div>' +
         '<div class="u-fake" style="width:' + w + '%;margin-left:24px"></div>' +
         (kids ? '<div class="kd" style="position:relative;display:grid;gap:8px;margin-left:9px;padding-left:15px;overflow:hidden">' + (line ? '<i class="ln" style="position:absolute;left:0;top:0;bottom:0;width:2px;border-radius:1px;background:var(--u-line)"></i>' : '') + kids + '</div><button type="button" class="ig-x" style="justify-self:start;margin-left:24px;border:0;background:none;padding:0;font-size:11px;color:var(--u-accent);display:none">답글 2개 펼치기</button>' : '') + '</div>';
     }
@@ -2249,7 +2249,7 @@
   S['zebra-striping'] = function (st, c) {
     var band = c.stripe === '한 줄씩 번갈아', hov = c.hover === '올린 줄 강조', MS = 3600;
     var R = [['결제 화면 문구', '오늘 할 일', '민지', '11/20'], ['환불 표 열 추가', '요청', '준호', '11/21'], ['정산 메일 제목', '지연', '서연', '11/21'], ['카드 등록 쉼표', '빠른 메모', '도윤', '11/22'], ['영수증 다시 발행', '요청', '민지', '11/24'], ['간편결제 순서', '오늘 일정', '준호', '11/25'], ['예비 수단 둘', '오늘 할 일', '서연', '11/26']];
-    st.innerHTML = '<div class="u-pad"><div class="tb" style="display:grid;font-size:11.5px;border:1px solid var(--u-line);border-radius:8px;overflow:hidden;background:var(--u-panel)">' +
+    st.innerHTML = '<div class="u-pad"><div class="tb" style="display:grid;font-size:12px;border:1px solid var(--u-line);border-radius:8px;overflow:hidden;background:var(--u-panel)">' +
       '<div style="display:grid;grid-template-columns:minmax(0,1.6fr) 1fr 0.7fr 0.6fr;gap:8px;padding:6px 10px;font-weight:700;border-bottom:1px solid var(--u-line);background:var(--u-side)"><span>할 일</span><span>묶음</span><span>담당</span><span>끝낸 날</span></div>' +
       R.map(function (r) { return '<div class="tr" style="display:grid;grid-template-columns:minmax(0,1.6fr) 1fr 0.7fr 0.6fr;gap:8px;padding:5px 10px;white-space:nowrap"><span style="overflow:hidden;text-overflow:ellipsis">' + r[0] + '</span><span style="color:var(--u-muted)">' + r[1] + '</span><span>' + r[2] + '</span><span style="font-family:var(--u-mono)">' + r[3] + '</span></div>'; }).join('') + '</div></div>';
     var tr = st.querySelectorAll('.tr'), cur = cursor(st);
@@ -2328,9 +2328,9 @@
   S['scrollbar-gutter'] = function (st, c) {
     var stable = c.gutter === 'stable', both = c.edge === '양쪽(both-edges)', MS = 3800;
     var P = [['refund.js', '세미콜론이 없어요', 12], ['refund.js', '쓰지 않는 변수 fee', 17], ['settle.js', '비동기 함수에 await가 없어요', 4], ['pay.js', 'log 인자가 하나 남아요', 30], ['settle.js', '같은 이름을 두 번 가져와요', 1], ['refund.js', '반환 꼴이 달라요', 8], ['pay.js', '쓰지 않는 import', 2]];
-    st.innerHTML = '<div class="u-pad" style="gap:8px"><b style="font-size:13px">문제 <span class="n" style="color:var(--u-muted);font-weight:400"></span></b>' +
+    st.innerHTML = '<div class="u-pad" style="gap:8px"><b style="font-size:14px">문제 <span class="n" style="color:var(--u-muted);font-weight:400"></span></b>' +
       '<div class="bx" style="position:relative;height:168px;overflow-y:auto;border:1px solid var(--u-line);border-radius:8px;background:var(--u-panel);' + (stable ? 'scrollbar-gutter:stable' + (both ? ' both-edges' : '') + ';' : '') + '">' +
-        '<div class="in" style="display:grid">' + P.map(function (x) { return '<div class="pr" style="display:flex;gap:8px;align-items:center;height:28px;padding:0 10px;border-bottom:1px solid var(--u-line);font-size:11.5px;white-space:nowrap"><i style="color:var(--u-danger);font-style:normal">●</i><span style="flex:1;overflow:hidden;text-overflow:ellipsis">' + x[1] + '</span><span style="font-family:var(--u-mono);color:var(--u-muted)">' + x[0] + ':' + x[2] + '</span></div>'; }).join('') + '</div></div>' +
+        '<div class="in" style="display:grid">' + P.map(function (x) { return '<div class="pr" style="display:flex;gap:8px;align-items:center;height:28px;padding:0 10px;border-bottom:1px solid var(--u-line);font-size:12px;white-space:nowrap"><i style="color:var(--u-danger);font-style:normal">●</i><span style="flex:1;overflow:hidden;text-overflow:ellipsis">' + x[1] + '</span><span style="font-family:var(--u-mono);color:var(--u-muted)">' + x[0] + ':' + x[2] + '</span></div>'; }).join('') + '</div></div>' +
       '<i class="gd" style="position:absolute;top:30px;bottom:22px;width:0;border-left:1.5px dashed var(--u-accent)"></i></div>';
     var bx = st.querySelector('.bx'), inn = st.querySelector('.in'), pr = st.querySelectorAll('.pr'), n = st.querySelector('.n'), gd = st.querySelector('.gd'), w0 = null;
     // 막대가 없을 때(문제 3개)의 글 오른쪽 끝을 기준으로 잰다
@@ -2352,7 +2352,7 @@
     var ERR = [14, 47], CHG = [5, 6, 33, 61];
     function hits(q) { var h = []; if (q.length >= 3) L.forEach(function (l, i) { if (l.indexOf(q) >= 0) h.push(i); }); return h; }
     st.innerHTML = '<div class="u-pad" style="grid-template-rows:auto auto minmax(0,1fr);gap:6px">' +
-      '<div style="display:flex;align-items:center;gap:8px;font-size:11.5px"><span class="q" style="flex:0 0 120px;height:22px;border:1px solid var(--u-line);border-radius:6px;background:var(--u-panel);font:11px/20px var(--u-mono);padding:0 6px"></span><span class="hc" style="color:var(--u-muted)"></span></div>' +
+      '<div style="display:flex;align-items:center;gap:8px;font-size:12px"><span class="q" style="flex:0 0 120px;height:22px;border:1px solid var(--u-line);border-radius:6px;background:var(--u-panel);font:11px/20px var(--u-mono);padding:0 6px"></span><span class="hc" style="color:var(--u-muted)"></span></div>' +
       '<div style="display:flex;gap:10px;font-size:10.5px;color:var(--u-muted)"><span><i style="display:inline-block;width:10px;height:3px;background:var(--u-warn);vertical-align:middle"></i> 찾은 곳</span>' + (all ? '<span><i style="display:inline-block;width:5px;height:3px;background:var(--u-danger);vertical-align:middle"></i> 오류(왼쪽)</span><span><i style="display:inline-block;width:5px;height:3px;background:var(--u-ok);vertical-align:middle"></i> 바뀐 줄(오른쪽)</span>' : '') + '</div>' +
       '<div style="position:relative;display:grid;grid-template-columns:minmax(0,1fr) 12px;gap:3px;min-height:0"><div class="vp" style="position:relative;overflow:hidden;' + CODEBOX + '"><div class="ct"></div></div>' +
         '<div class="rl" style="position:relative;border-radius:3px;background:var(--u-side);border:1px solid var(--u-line)"></div></div></div>';
@@ -2471,11 +2471,11 @@
 
   S['hidden-scrollbar'] = function (st, c) {
     var cue = c.cue, btn = c.keys === '좌우 단추도', MS = 3600, CH = ['전체', '즐겨찾기', '회사', '가족', '거래처', '동호회', '학교', '최근 통화', '차단'];
-    st.innerHTML = '<div class="u-pad" style="gap:10px;grid-template-columns:minmax(0,1fr)"><b style="font-size:13px">연락처</b><div style="display:flex;align-items:center;gap:4px;min-width:0">' +
-      (btn ? '<button type="button" class="pv" style="flex:none;width:24px;height:24px;border-radius:50%;border:1px solid var(--u-line);background:var(--u-panel);color:var(--u-ink);font-size:13px">‹</button>' : '') +
+    st.innerHTML = '<div class="u-pad" style="gap:10px;grid-template-columns:minmax(0,1fr)"><b style="font-size:14px">연락처</b><div style="display:flex;align-items:center;gap:4px;min-width:0">' +
+      (btn ? '<button type="button" class="pv" style="flex:none;width:24px;height:24px;border-radius:50%;border:1px solid var(--u-line);background:var(--u-panel);color:var(--u-ink);font-size:14px">‹</button>' : '') +
       '<div class="vp" style="position:relative;overflow:hidden;flex:0 1 auto;min-width:0"><div class="row" style="display:flex;gap:6px;width:max-content">' + CH.map(function (x, i) { return '<span class="ch" style="flex:none;border:1px solid ' + (i ? 'var(--u-line)' : 'var(--u-accent)') + ';border-radius:999px;padding:4px 11px;font-size:12px;background:' + (i ? 'var(--u-panel)' : 'var(--u-accent)') + ';color:' + (i ? 'var(--u-ink)' : 'var(--u-accent-ink)') + '">' + x + '</span>'; }).join('') + '</div>' +
         '<i class="sl" style="position:absolute;left:0;top:0;bottom:0;width:26px;background:linear-gradient(to right, var(--u-bg), transparent);opacity:0"></i><i class="sr" style="position:absolute;right:0;top:0;bottom:0;width:26px;background:linear-gradient(to left, var(--u-bg), transparent);opacity:0"></i></div>' +
-      (btn ? '<button type="button" class="nx" style="flex:none;width:24px;height:24px;border-radius:50%;border:1px solid var(--u-line);background:var(--u-panel);color:var(--u-ink);font-size:13px">›</button>' : '') + '</div>' + names3() + '</div>';
+      (btn ? '<button type="button" class="nx" style="flex:none;width:24px;height:24px;border-radius:50%;border:1px solid var(--u-line);background:var(--u-panel);color:var(--u-ink);font-size:14px">›</button>' : '') + '</div>' + names3() + '</div>';
     function names3() { return contacts(5).map(personRow).join(''); }
     var vp = st.querySelector('.vp'), row = st.querySelector('.row'), chs = st.querySelectorAll('.ch'), sl = st.querySelector('.sl'), sr = st.querySelector('.sr'), nx = st.querySelector('.nx'), cur = cursor(st), fit = null;
     return { ms: MS, rest: 0.25, at: function (t) {
@@ -2553,10 +2553,10 @@
         '<b class="ck" style="display:none;color:inherit">✓</b>' + av + '<span>' + text + '</span>' + (o.x ? '<b class="x" style="margin-left:2px;width:' + (h - 12) + 'px;height:' + (h - 12) + 'px;border-radius:50%;display:grid;place-items:center;font-size:' + fs + 'px;color:var(--u-muted)">×</b>' : '') + '</span>';
     }
     var body;
-    if (kind === '선택') body = '<b style="font-size:12.5px">검색 결과 거르기</b><div class="row" style="display:flex;flex-wrap:wrap;gap:6px">' + FILTERS.slice(0, 4).map(function (f) { return chip(f[2], { icon: f[1] }); }).join('') + '</div>' + fakes(4);
-    else if (kind === '입력') body = '<b style="font-size:12.5px">받는 사람</b><div class="row" style="display:flex;flex-wrap:wrap;align-items:center;gap:6px;min-height:' + (h + 12) + 'px;padding:5px 8px;border:1px solid var(--u-line);border-radius:8px;background:var(--u-panel);box-sizing:border-box">' + ['민지', '준호', '서연'].map(function (n) { return chip(n, { x: true, icon: 'star' }); }).join('') + chip('도윤', { x: true, cls: 'cp nw', icon: 'star' }) + '<span class="ty" style="font-size:12px;color:var(--u-ink)"></span></div>' + fakes(3);
-    else if (kind === '제안') body = '<div class="in" style="height:34px;border:1px solid var(--u-line);border-radius:8px;background:var(--u-panel);display:flex;align-items:center;padding:0 10px;font-size:12.5px;color:var(--u-muted)">검색어를 입력하세요</div><span style="font-size:11.5px;color:var(--u-muted)">이런 말로 찾아보세요</span><div class="row" style="display:flex;flex-wrap:wrap;gap:6px">' + ['롱패딩', '경량 패딩', '숏패딩'].map(function (t) { return chip(t, { icon: 'spark' }); }).join('') + '</div>' + fakes(2);
-    else body = '<div style="display:grid;grid-template-columns:64px 1fr;gap:10px;align-items:center"><div style="height:64px;border-radius:8px;background:' + ph(2) + '"></div><div style="display:grid;gap:4px"><b style="font-size:13px">경량 패딩 남색</b><span style="font-size:12px;color:var(--u-muted)">59,000원</span></div></div><div class="row" style="display:flex;flex-wrap:wrap;gap:6px">' + chip('가격 알림 받기', { icon: 'bolt' }) + chip('비슷한 상품', { icon: 'spark' }) + '</div>' + fakes(3) +
+    if (kind === '선택') body = '<b style="font-size:12px">검색 결과 거르기</b><div class="row" style="display:flex;flex-wrap:wrap;gap:6px">' + FILTERS.slice(0, 4).map(function (f) { return chip(f[2], { icon: f[1] }); }).join('') + '</div>' + fakes(4);
+    else if (kind === '입력') body = '<b style="font-size:12px">받는 사람</b><div class="row" style="display:flex;flex-wrap:wrap;align-items:center;gap:6px;min-height:' + (h + 12) + 'px;padding:5px 8px;border:1px solid var(--u-line);border-radius:8px;background:var(--u-panel);box-sizing:border-box">' + ['민지', '준호', '서연'].map(function (n) { return chip(n, { x: true, icon: 'star' }); }).join('') + chip('도윤', { x: true, cls: 'cp nw', icon: 'star' }) + '<span class="ty" style="font-size:12px;color:var(--u-ink)"></span></div>' + fakes(3);
+    else if (kind === '제안') body = '<div class="in" style="height:34px;border:1px solid var(--u-line);border-radius:8px;background:var(--u-panel);display:flex;align-items:center;padding:0 10px;font-size:12px;color:var(--u-muted)">검색어를 입력하세요</div><span style="font-size:12px;color:var(--u-muted)">이런 말로 찾아보세요</span><div class="row" style="display:flex;flex-wrap:wrap;gap:6px">' + ['롱패딩', '경량 패딩', '숏패딩'].map(function (t) { return chip(t, { icon: 'spark' }); }).join('') + '</div>' + fakes(2);
+    else body = '<div style="display:grid;grid-template-columns:64px 1fr;gap:10px;align-items:center"><div style="height:64px;border-radius:8px;background:' + ph(2) + '"></div><div style="display:grid;gap:4px"><b style="font-size:14px">경량 패딩 남색</b><span style="font-size:12px;color:var(--u-muted)">59,000원</span></div></div><div class="row" style="display:flex;flex-wrap:wrap;gap:6px">' + chip('가격 알림 받기', { icon: 'bolt' }) + chip('비슷한 상품', { icon: 'spark' }) + '</div>' + fakes(3) +
       '<div class="ts" style="position:absolute;left:50%;bottom:12px;transform:translateX(-50%);padding:6px 12px;border-radius:8px;background:var(--u-toast-bg);color:var(--u-toast-fg);font-size:12px;white-space:nowrap;opacity:0">가격이 내리면 알려 드릴게요</div>';
     st.innerHTML = '<div class="u-pad" style="gap:10px">' + body + '</div>';
     var cps = st.querySelectorAll('.cp'), cur = cursor(st), W = st.clientWidth;
@@ -2595,9 +2595,9 @@
     var steps = c.steps, box = c.basis === '칸 폭(@container)', MS = 5200, GAP = 6, H = 30, FS = [0, 1, 3].map(function (i) { return FILTERS[i]; });   // 장면은 칩 셋(무대가 좁아 여섯이면 처음부터 아이콘만)
     st.innerHTML = '<div class="fr" style="position:absolute;left:12px;top:12px;bottom:12px;border:1.5px solid var(--u-line);border-radius:10px;background:var(--u-bg);overflow:hidden;display:flex">' +
         '<div class="sd" style="flex:none;width:0;background:var(--u-side);border-right:1px solid var(--u-line);display:grid;align-content:start;gap:6px;padding:10px 0;overflow:hidden">' + fakes(5) + '</div>' +
-        '<div class="mn" style="flex:1;min-width:0;padding:12px;display:grid;gap:10px;align-content:start"><b style="font-size:12.5px">겨울 패딩 · 128개</b><div class="row" style="position:relative;display:flex;gap:' + GAP + 'px;height:' + H + 'px;overflow:hidden"></div>' + fakes(4) + '</div></div>' +
+        '<div class="mn" style="flex:1;min-width:0;padding:12px;display:grid;gap:10px;align-content:start"><b style="font-size:12px">겨울 패딩 · 128개</b><div class="row" style="position:relative;display:flex;gap:' + GAP + 'px;height:' + H + 'px;overflow:hidden"></div>' + fakes(4) + '</div></div>' +
       '<div class="ms" style="position:absolute;visibility:hidden;left:0;top:0;display:flex;gap:' + GAP + 'px"></div>' +
-      '<div class="sh" style="position:absolute;left:24px;right:24px;bottom:12px;height:0;overflow:hidden;border-radius:12px 12px 0 0;background:var(--u-panel);box-shadow:var(--u-shadow);display:grid;align-content:start;gap:6px;padding:0 14px;box-sizing:border-box"><b style="font-size:12.5px;padding-top:10px">필터</b>' +
+      '<div class="sh" style="position:absolute;left:24px;right:24px;bottom:12px;height:0;overflow:hidden;border-radius:12px 12px 0 0;background:var(--u-panel);box-shadow:var(--u-shadow);display:grid;align-content:start;gap:6px;padding:0 14px;box-sizing:border-box"><b style="font-size:12px;padding-top:10px">필터</b>' +
         FS.map(function (f, i) { return '<div style="display:flex;align-items:center;gap:6px;font-size:12px">' + (i === 1 ? '☑' : '☐') + ' ' + chipIcon(f[1]) + f[2] + '</div>'; }).join('') + '</div>';
     var fr = st.querySelector('.fr'), sd = st.querySelector('.sd'), row = st.querySelector('.row'), msr = st.querySelector('.ms'), sh = st.querySelector('.sh'), SEL = [1];
     // 단계마다 칩 폭을 한 번 재 둔다
@@ -2636,7 +2636,7 @@
     var menu = c.open === '누르면 메뉴', front = c.keep === '고른 칩은 앞에 남김', MS = 4200, GAP = 6, H = 30, SEL = [1, 4];
     var order = FILTERS.map(function (f, i) { return i; });
     if (front) order = SEL.concat(order.filter(function (i) { return SEL.indexOf(i) < 0; }));
-    st.innerHTML = '<div class="u-pad" style="gap:10px"><b style="font-size:12.5px">겨울 패딩 · 128개</b>' +
+    st.innerHTML = '<div class="u-pad" style="gap:10px"><b style="font-size:12px">겨울 패딩 · 128개</b>' +
       '<div class="row" style="display:flex;flex-wrap:wrap;gap:' + GAP + 'px;width:300px;max-width:100%;overflow:hidden;height:' + H + 'px">' + order.map(function (i) { return chipHTML(FILTERS[i], 'long', SEL.indexOf(i) >= 0, H, 'cp'); }).join('') +
         '<span class="pl" style="display:inline-flex;align-items:center;height:' + H + 'px;padding:0 10px;border-radius:999px;border:1px dashed var(--u-muted);font-size:12px;font-weight:700;color:var(--u-ink);flex:none"></span></div>' + fakes(4) + '</div>' +
       '<div class="mu" style="position:absolute;display:grid;gap:2px;padding:6px;min-width:150px;border-radius:10px;background:var(--u-panel);border:1px solid var(--u-line);box-shadow:var(--u-shadow);opacity:0"></div>';
@@ -2671,7 +2671,7 @@
     st.innerHTML = '<div style="position:absolute;inset:0;display:grid;grid-template-rows:auto 1fr">' +
       '<div style="display:flex;gap:4px;padding:8px 14px;border-bottom:1px solid var(--u-line);background:var(--u-panel)">' + PAGES.map(function (p) { return '<button type="button" class="u-btn tb" style="padding:3px 12px">' + p[0] + '</button>'; }).join('') + '</div>' +
       '<div style="position:relative;overflow:hidden">' + PAGES.map(function (p) {
-        return '<div class="pg" style="position:absolute;inset:0;padding:14px;display:grid;gap:8px;align-content:start"><b style="font-size:17px">' + esc(p[1]) + '</b>' +
+        return '<div class="pg" style="position:absolute;inset:0;padding:14px;display:grid;gap:8px;align-content:start"><b style="font-size:18px">' + esc(p[1]) + '</b>' +
           '<div style="height:70px;border-radius:10px;background:color-mix(in srgb, var(--u-accent) ' + p[2] + '%, var(--u-accent-soft))"></div>' + fakes(3) + '</div>';
       }).join('') + '</div></div>';
     var pgs = st.querySelectorAll('.pg'), tbs = st.querySelectorAll('.tb'), cur = cursor(st);
@@ -2701,7 +2701,7 @@
     st.innerHTML = '<div class="ls" style="position:absolute;inset:0;padding:14px;display:grid;gap:10px;align-content:start"><b style="font-size:14px">새로 나온 상품</b><div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px">' +
         ITEMS.map(function (it, i) { return '<div class="cd" style="display:grid;gap:5px;padding:8px;border:1px solid var(--u-line);border-radius:10px;background:var(--u-panel);font-size:12px">' + photo(it[2], 'ph', 62) + '<b>' + it[0] + '</b><span style="color:var(--u-muted)">' + it[1] + '</span></div>'; }).join('') + '</div>' + fakes(2) + '</div>' +
       '<div class="dt" style="position:absolute;inset:0;padding:14px;display:grid;gap:8px;align-content:start;background:var(--u-bg)"><span><button type="button" class="u-btn bk" style="padding:2px 10px">← 목록</button></span>' + photo(ITEMS[1][2], 'big', 100) +
-        '<b style="font-size:16px">' + ITEMS[1][0] + ' <span style="font-weight:400;color:var(--u-muted);font-size:13px">' + ITEMS[1][1] + '</span></b>' + fakes(2) + '</div>' +
+        '<b style="font-size:16px">' + ITEMS[1][0] + ' <span style="font-weight:400;color:var(--u-muted);font-size:14px">' + ITEMS[1][1] + '</span></b>' + fakes(2) + '</div>' +
       '<div class="mv" style="position:absolute;z-index:4;border-radius:8px;background:color-mix(in srgb, var(--u-accent) ' + ITEMS[1][2] + '%, var(--u-accent-soft))"></div>';
     var ls = st.querySelector('.ls'), dt = st.querySelector('.dt'), mv = st.querySelector('.mv'), card = st.querySelectorAll('.cd')[1], small = st.querySelectorAll('.ph')[1], big = st.querySelector('.big'), bk = st.querySelector('.bk'), cur = cursor(st);
     return { ms: MS, rest: 0.45, at: function (t) {
@@ -2723,10 +2723,10 @@
 
   S['entry-animation'] = function (st, c) {
     var dur = +c.duration_ms, up = c.from === '아래에서', exit = c.exit === '닫을 때도', T1 = 600, T2 = T1 + dur + 1200, MS = T2 + dur + 700;
-    st.innerHTML = '<div class="u-pad" style="gap:10px"><b style="font-size:15px">매주 새 소식</b>' + fakes(2) + '<div style="position:relative;justify-self:start"><button type="button" class="u-btn primary op">새 소식 받기</button>' +
+    st.innerHTML = '<div class="u-pad" style="gap:10px"><b style="font-size:16px">매주 새 소식</b>' + fakes(2) + '<div style="position:relative;justify-self:start"><button type="button" class="u-btn primary op">새 소식 받기</button>' +
       '<div class="pn" style="display:none;position:absolute;left:0;top:calc(100% + 6px);z-index:3;width:260px;max-width:calc(100vw - 60px);padding:12px;border:1px solid var(--u-line);border-radius:12px;background:var(--u-panel);box-shadow:var(--u-shadow)">' +
         '<div style="display:flex;justify-content:space-between;align-items:center"><b>소식 구독</b><button type="button" class="u-icon x" aria-label="닫기">×</button></div>' +
-        '<div style="margin-top:8px;border:1px solid var(--u-line);border-radius:6px;padding:5px 8px;color:var(--u-muted);font-size:12.5px">이메일</div></div></div>' + fakes(3) + '</div>';
+        '<div style="margin-top:8px;border:1px solid var(--u-line);border-radius:6px;padding:5px 8px;color:var(--u-muted);font-size:12px">이메일</div></div></div>' + fakes(3) + '</div>';
     var pn = st.querySelector('.pn'), op = st.querySelector('.op'), x = st.querySelector('.x'), cur = cursor(st);
     return { ms: MS, rest: 0.4, at: function (t) {
       var ms = t * MS, open = ms >= T1 && ms < T2, p = open ? ease.out(seg(ms, T1, T1 + dur)) : exit && ms >= T2 ? 1 - ease.inOut(seg(ms, T2, T2 + dur)) : 0;
@@ -2839,8 +2839,8 @@
 
   S['marquee'] = function (st, c) {
     var v = +c.speed_px, btn = c.stop === '멈춤 단추', LOGOS = ['물류온', '케어노트', '학원24', '카페큐', '공방로그', '책방길'], H0 = 1600, H1 = 2600, PZ = 5600, MS = 6800;
-    function set() { return '<div class="set" style="display:flex;gap:10px;padding-right:10px;flex:none">' + LOGOS.map(function (l) { return '<span style="flex:none;padding:8px 14px;border:1px solid var(--u-line);border-radius:999px;background:var(--u-panel);font-weight:700;font-size:13px;color:var(--u-muted)">' + l + '</span>'; }).join('') + '</div>'; }
-    st.innerHTML = '<div class="u-pad" style="gap:12px;align-content:center"><b style="font-size:15px;text-align:center">이런 팀이 쓰고 있어요</b>' +
+    function set() { return '<div class="set" style="display:flex;gap:10px;padding-right:10px;flex:none">' + LOGOS.map(function (l) { return '<span style="flex:none;padding:8px 14px;border:1px solid var(--u-line);border-radius:999px;background:var(--u-panel);font-weight:700;font-size:14px;color:var(--u-muted)">' + l + '</span>'; }).join('') + '</div>'; }
+    st.innerHTML = '<div class="u-pad" style="gap:12px;align-content:center"><b style="font-size:16px;text-align:center">이런 팀이 쓰고 있어요</b>' +
       '<div class="vp" style="overflow:hidden;margin:0 -14px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)"><div class="row" style="display:flex;width:max-content">' + set() + set() + '</div></div>' + fakes(2) + '</div>' + (btn ? PAUSE : '');
     var vp = st.querySelector('.vp'), row = st.querySelector('.row'), one = st.querySelector('.set'), pz = st.querySelector('.pz'), cur = cursor(st);
     return { ms: MS, rest: 0.2, at: function (t) {
@@ -2905,9 +2905,9 @@
     var b = +c.blur_px, MS = 3600;
     var BLOCKS = [['var(--u-accent)', '새 기능'], ['var(--u-ok)', '요금'], ['var(--u-warn)', '후기'], ['var(--u-info)', '자주 묻는 질문']];
     st.innerHTML = '<div class="ct" style="position:absolute;left:0;right:0;top:0;padding:52px 16px 16px;display:grid;gap:12px">' + BLOCKS.map(function (x) {
-      return '<div style="height:70px;border-radius:12px;background:' + x[0] + ';display:flex;align-items:flex-end;padding:10px"><span style="background:var(--u-panel);border-radius:6px;padding:2px 8px;font-weight:700;font-size:12.5px">' + x[1] + '</span></div>';
+      return '<div style="height:70px;border-radius:12px;background:' + x[0] + ';display:flex;align-items:flex-end;padding:10px"><span style="background:var(--u-panel);border-radius:6px;padding:2px 8px;font-weight:700;font-size:12px">' + x[1] + '</span></div>';
     }).join('') + fakes(4) + '</div>' +
-      '<div style="position:absolute;left:0;right:0;top:0;height:40px;z-index:3;display:flex;align-items:center;gap:12px;padding:0 14px;font-weight:700;font-size:13px;border-bottom:1px solid var(--u-line);background:color-mix(in srgb, var(--u-panel) ' + (+c.tint_pct) + '%, transparent);-webkit-backdrop-filter:blur(' + b + 'px);backdrop-filter:blur(' + b + 'px)">작업함<span style="margin-left:auto;font-weight:400">기능 · 요금 · 후기</span></div>' + SBAR;
+      '<div style="position:absolute;left:0;right:0;top:0;height:40px;z-index:3;display:flex;align-items:center;gap:12px;padding:0 14px;font-weight:700;font-size:14px;border-bottom:1px solid var(--u-line);background:color-mix(in srgb, var(--u-panel) ' + (+c.tint_pct) + '%, transparent);-webkit-backdrop-filter:blur(' + b + 'px);backdrop-filter:blur(' + b + 'px)">작업함<span style="margin-left:auto;font-weight:400">기능 · 요금 · 후기</span></div>' + SBAR;
     var ct = st.querySelector('.ct');
     return { ms: MS, rest: 0.35, at: function (t) {
       var ms = t * MS, vh = st.clientHeight, maxS = Math.max(0, ct.scrollHeight - vh), y = maxS * scrollAlong([[300, 0], [3200, 1]], ms);
@@ -3013,7 +3013,7 @@
   S['spotlight-hover'] = function (st, c) {
     var size = +c.size_px, all = c.scope === '카드 줄 전체', MS = 3600, P = [[0, 0.05, 0.9], [600, 0.18, 0.45], [1500, 0.5, 0.6], [2400, 0.82, 0.4], [3200, 0.97, 0.9]];
     st.innerHTML = '<div class="u-pad" style="grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;align-content:center">' + ['빠른 검색', '이름표 보기', '요청 복사'].map(function (n) {
-      return '<div class="wr" style="height:140px;border-radius:12px;padding:1px;background:var(--u-line)"><div class="in" style="height:100%;box-sizing:border-box;border-radius:11px;padding:12px;display:grid;gap:6px;align-content:start;background:var(--u-panel)"><b style="font-size:13.5px">' + n + '</b>' + fakes(3) + '</div></div>';
+      return '<div class="wr" style="height:140px;border-radius:12px;padding:1px;background:var(--u-line)"><div class="in" style="height:100%;box-sizing:border-box;border-radius:11px;padding:12px;display:grid;gap:6px;align-content:start;background:var(--u-panel)"><b style="font-size:14px">' + n + '</b>' + fakes(3) + '</div></div>';
     }).join('') + '</div>';
     var wrs = st.querySelectorAll('.wr'), cur = cursor(st);
     return { ms: MS, rest: 0.4, at: function (t) {
@@ -3033,7 +3033,7 @@
   S['tilt-3d'] = function (st, c) {
     var mx = +c.max_deg, glare = c.glare === '빛 반사', MS = 3600, P = [[0, 0.12, 0.88], [500, 0.36, 0.38], [1200, 0.64, 0.38], [1900, 0.64, 0.64], [2500, 0.36, 0.64], [2800, 0.5, 0.5], [3300, 0.95, 0.12]];
     st.innerHTML = '<div style="position:absolute;inset:0;display:grid;place-items:center;perspective:600px"><div class="cd" style="position:relative;width:200px;height:130px;border-radius:14px;border:1px solid var(--u-line);background:var(--u-panel);box-shadow:var(--u-shadow);padding:14px;display:grid;gap:6px;align-content:start;overflow:hidden">' +
-      '<b style="font-size:15px">작업함 프로</b><span style="color:var(--u-muted);font-size:12px">월 9,900원</span>' + fakes(2) + '<i class="gl" style="position:absolute;inset:0;pointer-events:none"></i></div></div>';
+      '<b style="font-size:16px">작업함 프로</b><span style="color:var(--u-muted);font-size:12px">월 9,900원</span>' + fakes(2) + '<i class="gl" style="position:absolute;inset:0;pointer-events:none"></i></div></div>';
     var cd = st.querySelector('.cd'), gl = st.querySelector('.gl'), cur = cursor(st);
     function rot(ms) {
       var w = st.clientWidth, h = st.clientHeight, p = pathAt(P, ms, w, h), r = rel(st, cd), nx = (p[0] - (r.x + r.w / 2)) / (r.w / 2), ny = (p[1] - (r.y + r.h / 2)) / (r.h / 2);
@@ -3091,7 +3091,7 @@
     var to = drop ? [0, -1, 1, 2, 3] : ROWS.map(function (r) { return r[2] - 1; });
     st.innerHTML = '<div class="u-pad" style="gap:8px"><div style="display:flex;justify-content:space-between;align-items:center"><b>이슈 목록</b><button type="button" class="u-btn sb">' + (drop ? '#28 닫기' : '우선순위순') + '</button></div>' +
       '<div style="position:relative;height:' + (ROWS.length * H) + 'px">' + ROWS.map(function (r) {
-        return '<div class="rw" style="position:absolute;left:0;right:0;height:' + (H - 4) + 'px;display:flex;align-items:center;gap:8px;padding:0 10px;border:1px solid var(--u-line);border-radius:8px;background:var(--u-panel);font-size:12.5px"><span style="font-family:var(--u-mono);color:var(--u-muted)">#' + r[0] + '</span><span style="flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">' + r[1] + '</span><span class="u-kbd">P' + r[2] + '</span></div>';
+        return '<div class="rw" style="position:absolute;left:0;right:0;height:' + (H - 4) + 'px;display:flex;align-items:center;gap:8px;padding:0 10px;border:1px solid var(--u-line);border-radius:8px;background:var(--u-panel);font-size:12px"><span style="font-family:var(--u-mono);color:var(--u-muted)">#' + r[0] + '</span><span style="flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">' + r[1] + '</span><span class="u-kbd">P' + r[2] + '</span></div>';
       }).join('') + '</div></div>';
     var rws = st.querySelectorAll('.rw'), sb = st.querySelector('.sb'), cur = cursor(st);
     return { ms: MS, rest: 1, at: function (t) {
@@ -3112,7 +3112,7 @@
   S['spring'] = function (st, c) {
     var dur = +c.duration_ms, B = { '없음': [7, 0], '조금': [6, 9], '많이': [4.5, 16] }[c.bounce], f = springF(B[0], B[1]), T0 = 500, MS = T0 + dur + 900, GW = 150, GH = 110;
     st.innerHTML = '<div class="u-pad" style="grid-template-columns:minmax(0,1fr) auto;gap:16px;align-content:center;align-items:center">' +
-      '<div style="position:relative;height:150px;border:1px dashed var(--u-line);border-radius:10px;overflow:hidden"><div class="bx" style="position:absolute;left:14px;right:14px;top:40px;padding:10px 12px;border-radius:10px;background:var(--u-panel);border:1px solid var(--u-line);box-shadow:var(--u-shadow);font-size:12.5px"><b>저장했어요</b><div style="color:var(--u-muted)">변경 3건</div></div></div>' +
+      '<div style="position:relative;height:150px;border:1px dashed var(--u-line);border-radius:10px;overflow:hidden"><div class="bx" style="position:absolute;left:14px;right:14px;top:40px;padding:10px 12px;border-radius:10px;background:var(--u-panel);border:1px solid var(--u-line);box-shadow:var(--u-shadow);font-size:12px"><b>저장했어요</b><div style="color:var(--u-muted)">변경 3건</div></div></div>' +
       '<div style="display:grid;gap:4px;font-size:11px;color:var(--u-muted)">' + curveSVG(GW, GH) + '<span>목표선(점선)을 지나쳤다 돌아옴</span></div></div>';
     var bx = st.querySelector('.bx'), dt = st.querySelector('.dt');
     st.querySelector('.c1').setAttribute('points', curvePts(f, GW, GH, 60));
@@ -3160,7 +3160,7 @@
         '<span style="color:var(--u-muted)">// frames: translateX 100% → 0</span><span class="l1">const a = el.animate(<br>&nbsp;&nbsp;frames, { duration: ' + dur + ' })</span><span class="l2">' + CODE + '</span><span class="l3">await a.finished</span>' +
         '<div style="margin-top:8px;height:6px;border-radius:3px;background:var(--u-line);overflow:hidden"><i class="pg" style="display:block;height:100%;background:var(--u-accent);transform-origin:left"></i></div><span class="ct" style="color:var(--u-muted)"></span></div>' +
       '<div style="position:relative;overflow:hidden;border-left:1px solid var(--u-line)">' + '<div style="padding:14px;display:grid;gap:8px">' + fakes(5) + '</div>' +
-        '<div class="dr" style="position:absolute;top:0;bottom:0;right:0;width:80%;background:var(--u-panel);border-left:1px solid var(--u-line);box-shadow:var(--u-shadow);padding:12px;display:grid;gap:8px;align-content:start;font-size:12.5px"><b>연결 이슈</b>' + fakes(3) + '</div></div></div>';
+        '<div class="dr" style="position:absolute;top:0;bottom:0;right:0;width:80%;background:var(--u-panel);border-left:1px solid var(--u-line);box-shadow:var(--u-shadow);padding:12px;display:grid;gap:8px;align-content:start;font-size:12px"><b>연결 이슈</b>' + fakes(3) + '</div></div></div>';
     var dr = st.querySelector('.dr'), pg = st.querySelector('.pg'), ct = st.querySelector('.ct'), ls = [st.querySelector('.l1'), st.querySelector('.l2'), st.querySelector('.l3')];
     return { ms: MS, rest: 1, at: function (t) {
       var ms = t * MS, r = prog(ms), v = ease.out(r[0]);
@@ -4013,7 +4013,7 @@
   S['data-label'] = function (st, c) {
     var inside = c.where === '막대 안', topOnly = c.which === '가장 큰 것만', D = [['민지', 24], ['준호', 17], ['서연', 31], ['도윤', 12], ['하은', 20]], MS = 3000;
     var max = 40, b = { x: 56, y: 12, w: 390, h: 190 }, band = b.h / 5, th = band * 0.6, top = 2, s = '';
-    D.forEach(function (d, i) { var y = b.y + band * i + (band - th) / 2; s += tx(b.x - 8, y + th / 2 + 4, d[0], 'end', 'tk') + '<path class="bar" style="fill:var(--c1)"/><text class="dl" text-anchor="' + (inside ? 'end' : 'start') + '" style="' + (inside ? 'fill:#ffffff;' : '') + 'font-size:12.5px;font-weight:700"></text>'; });
+    D.forEach(function (d, i) { var y = b.y + band * i + (band - th) / 2; s += tx(b.x - 8, y + th / 2 + 4, d[0], 'end', 'tk') + '<path class="bar" style="fill:var(--c1)"/><text class="dl" text-anchor="' + (inside ? 'end' : 'start') + '" style="' + (inside ? 'fill:#ffffff;' : '') + 'font-size:12px;font-weight:700"></text>'; });
     s += ln(b.x, b.y, b.x, b.y + b.h, BASE);
     var k = chartKit(st, s), bars = k.q('.bar'), dls = k.q('.dl');
     k.noCursor();
@@ -4636,7 +4636,7 @@
   UI.chart = { CC: CC, barPath: barPath, niceMax: niceMax, lttb: lttb, seqFill: seqFill, divFill: divFill, treeLayout: treeLayout };
 
   /* ───── 신청·설정 묶음 ───── */
-  var FIELD = 'border:1px solid var(--u-line);border-radius:var(--u-r);background:var(--u-panel);padding:7px 10px;font-size:13.5px;min-height:34px;position:relative';
+  var FIELD = 'border:1px solid var(--u-line);border-radius:var(--u-r);background:var(--u-panel);padding:7px 10px;font-size:14px;min-height:34px;position:relative';
   function caretHTML() { return '<span style="display:inline-block;width:1.5px;height:1em;background:var(--u-accent);vertical-align:-2px;margin-left:1px"></span>'; }
   function typed(text, ms, a, b) { return text.slice(0, Math.max(0, Math.min(text.length, Math.floor((ms - a) / ((b - a) / text.length))))); }
 
@@ -4645,7 +4645,7 @@
     st.innerHTML = '<div class="u-pad" style="gap:16px"><div class="sp" style="display:flex;' + (vertical ? 'flex-direction:column;align-items:flex-start' : 'align-items:center') + ';gap:6px">' +
       names.map(function (n, i) {
         return (i ? '<span class="ln" style="position:relative;' + (vertical ? 'width:2px;height:22px;margin-left:12px' : 'flex:1;height:2px;min-width:20px') + ';background:var(--u-line);border-radius:2px;overflow:hidden"><i style="position:absolute;inset:0;background:var(--u-accent);transform-origin:' + (vertical ? 'top' : 'left') + '"></i></span>' : '') +
-          '<span class="st" style="display:inline-flex;align-items:center;gap:6px;font-size:12.5px;white-space:nowrap"><b class="dot" style="width:26px;height:26px;border-radius:50%;display:inline-grid;place-items:center;font-size:12px;border:2px solid var(--u-line);background:var(--u-panel)">' + (i + 1) + '</b><span class="nm">' + n + '</span></span>';
+          '<span class="st" style="display:inline-flex;align-items:center;gap:6px;font-size:12px;white-space:nowrap"><b class="dot" style="width:26px;height:26px;border-radius:50%;display:inline-grid;place-items:center;font-size:12px;border:2px solid var(--u-line);background:var(--u-panel)">' + (i + 1) + '</b><span class="nm">' + n + '</span></span>';
       }).join('') + '</div><div class="bd" style="display:grid;gap:8px"></div></div>';
     var sts = st.querySelectorAll('.st'), lns = st.querySelectorAll('.ln i'), bd = st.querySelector('.bd'), cur = cursor(st), last = -1;
     return { ms: 3200, rest: 0.4, at: function (t) {
@@ -4664,7 +4664,7 @@
       });
       lns[0].style.transform = (vertical ? 'scaleY(' : 'scaleX(') + ease.out(seg(ms, 700, 1000)) + ')';
       lns[1].style.transform = (vertical ? 'scaleY(' : 'scaleX(') + ease.out(seg(ms, 1600, 1900)) + ')';
-      if (now !== last) { bd.innerHTML = '<b style="font-size:13px">' + names[now] + '</b>' + fakes(3 + now); last = now; }
+      if (now !== last) { bd.innerHTML = '<b style="font-size:14px">' + names[now] + '</b>' + fakes(3 + now); last = now; }
       var r = rel(st, sts[0].querySelector('.dot'));
       put(cur, r.x + r.w / 2, r.y + r.h / 2, ms > 2400 && ms < 2550);
       cur.style.opacity = ms > 2100 ? 1 : 0;
@@ -4674,7 +4674,7 @@
 
   S['text-field'] = function (st, c) {
     var floating = c.label === 'Floating Label', help = c.help === '아래 도움말', word = '환불 사유 기타';
-    st.innerHTML = '<div class="u-pad" style="gap:6px;max-width:340px">' + (floating ? '' : '<span class="lb" style="font-size:12.5px;font-weight:600">제목</span>') +
+    st.innerHTML = '<div class="u-pad" style="gap:6px;max-width:340px">' + (floating ? '' : '<span class="lb" style="font-size:12px;font-weight:600">제목</span>') +
       '<div class="fd" style="' + FIELD + (floating ? ';padding-top:16px;min-height:44px' : '') + '">' + (floating ? '<span class="fl" style="position:absolute;left:10px;top:12px;color:var(--u-muted);transform-origin:left top;transition:none">제목</span>' : '') + '<span class="tx"></span></div>' +
       '<span class="hp" style="font-size:12px;color:var(--u-muted);min-height:18px"></span>' + fakes(3) + '</div>';
     var fd = st.querySelector('.fd'), tx = st.querySelector('.tx'), hp = st.querySelector('.hp'), fl = st.querySelector('.fl');
@@ -4696,7 +4696,7 @@
 
   S['inline-validation'] = function (st, c) {
     var mode = c.timing, bad = 'minji@examp', good = 'minji@example.com';
-    st.innerHTML = '<div class="u-pad" style="gap:6px;max-width:360px"><span style="font-size:12.5px;font-weight:600">이메일</span><div class="fd" style="' + FIELD + '"><span class="tx"></span></div>' +
+    st.innerHTML = '<div class="u-pad" style="gap:6px;max-width:360px"><span style="font-size:12px;font-weight:600">이메일</span><div class="fd" style="' + FIELD + '"><span class="tx"></span></div>' +
       '<span class="ms" style="font-size:12px;min-height:18px"></span><button type="button" class="u-btn primary sb" style="justify-self:start">제출</button>' + fakes(2) + '</div>';
     var fd = st.querySelector('.fd'), tx = st.querySelector('.tx'), msE = st.querySelector('.ms'), sb = st.querySelector('.sb');
     // 검사 시점: 적는 동안(멈추고 300ms), 칸을 벗어날 때, 제출할 때
@@ -4717,9 +4717,9 @@
 
   S['radio-group'] = function (st, c) {
     var row = c.direction === '가로', opts = [['모두', '모든 새 글과 댓글을 알립니다.'], ['멘션만', '나를 부른 글과 댓글만 알립니다.'], ['끔', '알림을 보내지 않습니다. 화면 안 배지는 남습니다.']];
-    st.innerHTML = '<div class="u-pad" style="gap:10px"><b style="font-size:13px">알림 받기</b><div role="radiogroup" style="display:flex;' + (row ? 'gap:16px;flex-wrap:wrap' : 'flex-direction:column;gap:8px') + '">' +
-      opts.map(function (o) { return '<span class="ro" style="display:inline-flex;align-items:center;gap:8px;font-size:13.5px;border-radius:6px"><span class="ci" style="width:18px;height:18px;border-radius:50%;border:2px solid var(--u-muted);display:inline-grid;place-items:center"><i style="width:8px;height:8px;border-radius:50%;background:var(--u-accent)"></i></span>' + o[0] + '</span>'; }).join('') +
-      '</div><span class="ds" style="font-size:12.5px;color:var(--u-muted)"></span>' + fakes(2) + '</div>' + keycap('↓');
+    st.innerHTML = '<div class="u-pad" style="gap:10px"><b style="font-size:14px">알림 받기</b><div role="radiogroup" style="display:flex;' + (row ? 'gap:16px;flex-wrap:wrap' : 'flex-direction:column;gap:8px') + '">' +
+      opts.map(function (o) { return '<span class="ro" style="display:inline-flex;align-items:center;gap:8px;font-size:14px;border-radius:6px"><span class="ci" style="width:18px;height:18px;border-radius:50%;border:2px solid var(--u-muted);display:inline-grid;place-items:center"><i style="width:8px;height:8px;border-radius:50%;background:var(--u-accent)"></i></span>' + o[0] + '</span>'; }).join('') +
+      '</div><span class="ds" style="font-size:12px;color:var(--u-muted)"></span>' + fakes(2) + '</div>' + keycap('↓');
     var ros = st.querySelectorAll('.ro'), ds = st.querySelector('.ds'), kc = st.querySelector('.kc'), seq = [[0, 1], [800, 0], [1600, 2], [2400, 1]];
     kc.textContent = row ? '→' : '↓';
     return { ms: 3000, rest: 0.1, at: function (t) {
@@ -4741,9 +4741,9 @@
     var left = c.label === '왼쪽', dur = c.duration_ms;
     var sw = '<span class="tr" style="position:relative;width:38px;height:22px;border-radius:999px;background:var(--u-line);flex:none"><i class="kn" style="position:absolute;top:3px;left:3px;width:16px;height:16px;border-radius:50%;background:#ffffff;box-shadow:0 1px 3px rgb(0 0 0 / 30%)"></i></span>';
     st.innerHTML = '<div class="u-pad" style="gap:10px"><div style="display:flex;align-items:center;gap:12px;padding:10px 12px;background:var(--u-panel);border:1px solid var(--u-line);border-radius:10px">' +
-      (left ? '<span style="flex:1"><b style="font-size:13.5px">메일 알림</b><br><span class="sv" style="font-size:12px;color:var(--u-muted)"></span></span>' + sw : sw + '<span style="flex:1"><b style="font-size:13.5px">메일 알림</b><br><span class="sv" style="font-size:12px;color:var(--u-muted)"></span></span>') +
+      (left ? '<span style="flex:1"><b style="font-size:14px">메일 알림</b><br><span class="sv" style="font-size:12px;color:var(--u-muted)"></span></span>' + sw : sw + '<span style="flex:1"><b style="font-size:14px">메일 알림</b><br><span class="sv" style="font-size:12px;color:var(--u-muted)"></span></span>') +
       '</div>' + fakes(3) + '</div>' +
-      '<div style="position:absolute;left:12px;right:12px;bottom:12px;display:flex;justify-content:flex-end"><div class="u-toast ts" style="font-size:12.5px"><span class="dot err"></span>저장하지 못했습니다. 다시 켰습니다.</div></div>';
+      '<div style="position:absolute;left:12px;right:12px;bottom:12px;display:flex;justify-content:flex-end"><div class="u-toast ts" style="font-size:12px"><span class="dot err"></span>저장하지 못했습니다. 다시 켰습니다.</div></div>';
     var tr = st.querySelector('.tr'), kn = st.querySelector('.kn'), sv = st.querySelector('.sv'), ts = st.querySelector('.ts');
     return { ms: 3000, rest: 0.3, at: function (t) {
       var ms = t * 3000, pos;
@@ -4771,7 +4771,7 @@
       fls.forEach(function (el, i) {
         var f = files[i], p = ease.inOut(seg(ms, f[1], f[2])), fin = ms >= f[2];
         if (fin) done++;
-        el.innerHTML = '<div style="display:flex;justify-content:space-between;gap:8px;font-size:13px"><span>' + f[0] + '</span><span style="font-family:var(--u-mono);font-size:12px;color:' + (fin ? 'var(--u-ok)' : 'var(--u-muted)') + '">' + (fin ? '✓ 완료' : pct && c.mode === '정해진 값' ? Math.round(p * 100) + '%' : '') + '</span></div>' + (fin ? '' : bar(p, c.mode, ms));
+        el.innerHTML = '<div style="display:flex;justify-content:space-between;gap:8px;font-size:14px"><span>' + f[0] + '</span><span style="font-family:var(--u-mono);font-size:12px;color:' + (fin ? 'var(--u-ok)' : 'var(--u-muted)') + '">' + (fin ? '✓ 완료' : pct && c.mode === '정해진 값' ? Math.round(p * 100) + '%' : '') + '</span></div>' + (fin ? '' : bar(p, c.mode, ms));
       });
       return done + '/3 완료';
     } };
@@ -4780,7 +4780,7 @@
   S['file-drop-zone'] = function (st, c) {
     var multi = c.multiple === '여러 개', limit = c.limit === '크기 제한 표시';
     var files = multi ? [['사업자등록증.pdf', '1.2MB', 0], ['통장 사본.jpg', '3.4MB', 0], ['계약서 스캔.pdf', '14MB', 1]] : [['사업자등록증.pdf', '1.2MB', 0]];
-    st.innerHTML = '<div class="u-pad" style="gap:10px"><div class="zn" style="border:2px dashed var(--u-line);border-radius:10px;padding:16px;text-align:center;font-size:13px;color:var(--u-muted);display:grid;gap:4px">' +
+    st.innerHTML = '<div class="u-pad" style="gap:10px"><div class="zn" style="border:2px dashed var(--u-line);border-radius:10px;padding:16px;text-align:center;font-size:14px;color:var(--u-muted);display:grid;gap:4px">' +
       '<b style="color:var(--u-ink)">파일을 여기로 끌어 오세요</b><span>또는 눌러서 고르기' + (limit ? ' · 10MB까지' : '') + (multi ? ' · 여러 개' : ' · 하나만') + '</span></div><div class="ls" style="display:grid;gap:8px"></div></div>' +
       '<div class="gh" style="position:absolute;z-index:4;display:flex;gap:4px;pointer-events:none">' + files.map(function () { return '<span style="width:26px;height:32px;border-radius:4px;background:var(--u-panel);border:1px solid var(--u-line);box-shadow:var(--u-shadow-sm)"></span>'; }).join('') + '</div>';
     var zn = st.querySelector('.zn'), ls = st.querySelector('.ls'), gh = st.querySelector('.gh');
@@ -4792,7 +4792,7 @@
       zn.style.borderColor = over ? 'var(--u-accent)' : 'var(--u-line)'; zn.style.background = over ? 'var(--u-accent-soft)' : 'transparent';
       ls.innerHTML = ms < 800 ? '' : files.map(function (f, i) {
         var tooBig = f[2] && limit, a = 800 + i * 150, b = a + 900 + i * 400, p = ease.inOut(seg(ms, a, b));
-        return '<div style="display:grid;gap:4px;font-size:12.5px"><div style="display:flex;justify-content:space-between;gap:8px"><span>' + f[0] + ' <span style="color:var(--u-muted)">' + f[1] + '</span></span><span style="color:' + (tooBig ? 'var(--u-danger)' : p >= 1 ? 'var(--u-ok)' : 'var(--u-muted)') + '">' + (tooBig ? '10MB를 넘습니다' : p >= 1 ? '✓' : Math.round(p * 100) + '%') + '</span></div>' + (tooBig || p >= 1 ? '' : bar(p, '정해진 값', ms)) + '</div>';
+        return '<div style="display:grid;gap:4px;font-size:12px"><div style="display:flex;justify-content:space-between;gap:8px"><span>' + f[0] + ' <span style="color:var(--u-muted)">' + f[1] + '</span></span><span style="color:' + (tooBig ? 'var(--u-danger)' : p >= 1 ? 'var(--u-ok)' : 'var(--u-muted)') + '">' + (tooBig ? '10MB를 넘습니다' : p >= 1 ? '✓' : Math.round(p * 100) + '%') + '</span></div>' + (tooBig || p >= 1 ? '' : bar(p, '정해진 값', ms)) + '</div>';
       }).join('');
       return ms < 450 ? '기다림' : over ? '끌어 올림 · 강조' : ms < 2600 ? '올리는 중' : limit && multi ? '완료 · 큰 파일 하나만 오류' : '완료';
     } };
@@ -4819,8 +4819,8 @@
 
   S['disabled'] = function (st, c) {
     var tip = c.reason === '툴팁으로 이유', aria = c.focus === '초점 받음(aria-disabled)';
-    st.innerHTML = '<div class="u-pad" style="gap:8px;max-width:360px"><span style="font-size:12.5px;font-weight:600">제목 <span style="color:var(--u-danger)">*</span></span><div class="fd" style="' + FIELD + '"><span class="tx"></span></div>' +
-      '<div style="display:flex;gap:12px;align-items:center;margin-top:4px"><button type="button" class="u-btn primary sv">저장</button><a href="#" class="cn" style="font-size:13px;color:var(--u-accent);border-radius:3px">취소</a></div>' + fakes(2) + '</div><div class="u-tip tp">제목을 적어 주세요</div>' + keycap('Tab');
+    st.innerHTML = '<div class="u-pad" style="gap:8px;max-width:360px"><span style="font-size:12px;font-weight:600">제목 <span style="color:var(--u-danger)">*</span></span><div class="fd" style="' + FIELD + '"><span class="tx"></span></div>' +
+      '<div style="display:flex;gap:12px;align-items:center;margin-top:4px"><button type="button" class="u-btn primary sv">저장</button><a href="#" class="cn" style="font-size:14px;color:var(--u-accent);border-radius:3px">취소</a></div>' + fakes(2) + '</div><div class="u-tip tp">제목을 적어 주세요</div>' + keycap('Tab');
     var sv = st.querySelector('.sv'), cn = st.querySelector('.cn'), tx = st.querySelector('.tx'), tp = st.querySelector('.tp'), kc = st.querySelector('.kc'), cur = cursor(st);
     return { ms: 3200, rest: 0.3, at: function (t) {
       var ms = t * 3200, v = ms >= 2100 ? typed('환불 사유 기타', ms, 2100, 2600) : '', off = !v;
@@ -4843,7 +4843,7 @@
   S['accordion'] = function (st, c) {
     var dur = c.duration_ms, one = c.multiple === '하나만 펼침', heads = ['알림 보낼 주소', '결제 한도', '웹훅'];
     st.innerHTML = '<div class="u-pad" style="gap:0"><div style="border:1px solid var(--u-line);border-radius:10px;overflow:hidden;background:var(--u-panel)">' + heads.map(function (h, i) {
-      return '<div class="ac" style="border-top:' + (i ? '1px solid var(--u-line)' : '0') + '"><button type="button" class="ah" style="display:flex;justify-content:space-between;align-items:center;width:100%;border:0;background:none;padding:10px 12px;font:inherit;font-size:13px;font-weight:600;cursor:pointer;color:var(--u-ink)">' + h + '<span class="ar" style="color:var(--u-muted)">›</span></button>' +
+      return '<div class="ac" style="border-top:' + (i ? '1px solid var(--u-line)' : '0') + '"><button type="button" class="ah" style="display:flex;justify-content:space-between;align-items:center;width:100%;border:0;background:none;padding:10px 12px;font:inherit;font-size:14px;font-weight:600;cursor:pointer;color:var(--u-ink)">' + h + '<span class="ar" style="color:var(--u-muted)">›</span></button>' +
         '<div class="ab" style="overflow:hidden"><div style="padding:0 12px 12px;display:grid;gap:6px">' + fakes(2 + i % 2) + '</div></div></div>';
     }).join('') + '</div></div>';
     var abs = st.querySelectorAll('.ab'), ars = st.querySelectorAll('.ar'), ahs = st.querySelectorAll('.ah');

@@ -358,7 +358,7 @@
       var v = D.gauge, R = 34, circ = 2 * Math.PI * R;
       if (!$('an-gv')) $('an-gauge').innerHTML = '<svg viewBox="0 0 160 84" style="max-width:180px"><circle cx="42" cy="42" r="' + R + '" style="fill:none;stroke:var(--u-line);stroke-width:9"/><circle id="an-gv" cx="42" cy="42" r="' + R + '" transform="rotate(-90 42 42)" style="fill:none;stroke:var(--c1);stroke-width:9;stroke-linecap:round;stroke-dasharray:0 ' + circ + ';transition:stroke-dasharray 700ms ease-out"/>' +
         '<line x1="' + (42 + Math.sin(0.8 * 2 * Math.PI) * (R - 7)) + '" y1="' + (42 - Math.cos(0.8 * 2 * Math.PI) * (R - 7)) + '" x2="' + (42 + Math.sin(0.8 * 2 * Math.PI) * (R + 7)) + '" y2="' + (42 - Math.cos(0.8 * 2 * Math.PI) * (R + 7)) + '" style="stroke:var(--u-ink);stroke-width:2"/>' +
-        '<text id="an-gt" x="42" y="47" text-anchor="middle" class="vl" style="font-size:15px"></text><text x="92" y="38">목표 80%</text><text id="an-gm" x="92" y="56" class="vl"></text></svg>';
+        '<text id="an-gt" x="42" y="47" text-anchor="middle" class="vl" style="font-size:16px"></text><text x="92" y="38">목표 80%</text><text id="an-gm" x="92" y="56" class="vl"></text></svg>';
       later(function () { $('an-gv').style.strokeDasharray = (v / 100 * circ) + ' ' + circ; }, 30);
       $('an-gt').textContent = v + '%'; $('an-gm').textContent = v >= 80 ? '목표 넘음' : '목표까지 ' + (80 - v) + '%p';
     }
